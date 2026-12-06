@@ -11,3 +11,7 @@ material/fotos-secciones/nosotros/IMG_5901.MOV
 # viven en material/originales-web/. Si aparece un .jpg dentro de web/assets/, no se publica.
 web/assets/**/*.jpg
 !web/assets/og-ansulais.jpg
+
+# Notas privadas del proyecto: se quedan solo en el PC, no se suben
+CLAUDE.md
+CLAUDE.local.md
