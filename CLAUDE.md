@@ -34,7 +34,7 @@ Workflow típico de cada cambio:
 | `index.html` | Home: hero (foto `sofa123.webp`/`sofa123_9-16.webp` de fondo), franja de datos animada (marquee de vidrio sobre el hero), "Descubre nuestra colección" (antes "¿Qué ofrecemos?"; carrusel `.quequieres` horizontal con flechas en desktop / swipe en móvil), Nosotros, materiales (madera + espuma Espumados), Contacto |
 | `catalogo.html` | Selector de categorías ("¿Qué buscas el día de hoy?") → comedores, salas, alcobas y "otros" (→ `catalogo-otros.html`) |
 | `catalogo-otros.html` | Selector "¿Qué otro mueble buscas?": 3 tarjetas con foto (muebles de TV, mesas de noche, mesas de centro) + 3 recuadros "próximamente" (bifés, cajoneros & perfumeros, poltronas) que abren WhatsApp con un mensaje listo. Cuando haya fotos de uno de esos 3, se le hace su catálogo y su recuadro pasa a tarjeta con foto |
-| `catalogo-salas.html` | Catálogo de salas/sofás — 39 piezas, con filtros y lightbox |
+| `catalogo-salas.html` | Catálogo de salas/sofás — 40 piezas, con filtros y lightbox |
 | `catalogo-comedores.html` | Catálogo de comedores — 25 piezas, con filtros y lightbox |
 | `catalogo-alcobas.html` | Catálogo de alcobas/camas — 25 piezas (códigos `ALC-xx`), filtros: Cabecero extendido / Clásicas / Nido y cajones, con lightbox. Faltan fotos de más piezas: se irán agregando |
 | `catalogo-muebles-tv.html` | Muebles de TV — 7 piezas (códigos `TV-xx`), filtros: Flotantes / De piso |
@@ -96,12 +96,12 @@ Archivos de soporte en `web/`: `robots.txt`, `sitemap.xml` (agregar ahí cualqui
 ## Catálogo: dónde vive la data
 
 Los productos (nombre inventado + descripción + tag + carpeta de fotos) están **hardcodeados como arrays JS**, duplicados en:
-- `catalogo-salas.html` (39 piezas, con `desc` completo para el lightbox)
+- `catalogo-salas.html` (40 piezas, con `desc` completo para el lightbox)
 - `catalogo-comedores.html` (25 piezas, con `desc` completo para el lightbox)
 - `catalogo-alcobas.html` (25 piezas, con `desc` completo para el lightbox)
 - `catalogo-muebles-tv.html` (7), `catalogo-mesas-noche.html` (17) y `catalogo-mesas-centro.html` (11), generados copiando `catalogo-alcobas.html`
-- `index.html` → array `offerPool` (las mismas 124 piezas combinadas, solo nombre/href/img, para el carrusel "Descubre nuestra colección")
-- `search.html` → array `catalog` (las mismas 124, con `cat`, `filtro` = `tag` del catálogo y `desc` copiada del catálogo, porque el buscador también busca en la descripción)
+- `index.html` → array `offerPool` (las mismas 125 piezas combinadas, solo nombre/href/img, para el carrusel "Descubre nuestra colección")
+- `search.html` → array `catalog` (las mismas 125, con `cat`, `filtro` = `tag` del catálogo y `desc` copiada del catálogo, porque el buscador también busca en la descripción)
 
 **Si se agrega o quita una pieza del catálogo, hay que actualizar los 3 lugares donde está duplicada la lista** (no hay una sola fuente de verdad, es intencional por ser sitio estático sin build).
 
@@ -163,3 +163,4 @@ Fotos de catálogo en: `web/assets/catalogo/{salas,comedores,alcobas,otros/muebl
 - **2026-10-06** — Zoom moderado en la foto grande de los 6 catálogos (clic/toque, arrastrar para recorrer, botón de lupa). Entre 1.4x y 1.8x según la pantalla.
 - **2026-10-06** — Etiqueta de las tarjetas del catálogo (Sofá, Nido / cajones…) salía azul en iPhone: `.product-card` ahora tiene `color: var(--maroon)` en los 6 catálogos, igual al gris que se ve en computador.
 - **2026-10-06** — Catálogo de la tablet (`catalogo - copia/`, repo aparte) rediseñado con el estilo de la web y con las piezas de la web que no estaban en los PDF; subido a su repo. Se quitó el token que estaba guardado en la URL de su remote.
+- **2026-12-06** — Sofá cama nuevo SAL-40 **Sofá Cama Laurel** (verde, brazos redondeados, cama que sale jalando la correa del frente; filtro Sofá cama), 4 fotos en `sofacama_brazosredondos/` (originales en `material/fotos-catalogo/salas_fondoblanco/sofacama_brazosredondos/`), en los 3 lugares de la web (125 piezas) y en el catálogo de la tablet (`PIEZAS` → salas). Se borró `Code.gs` (un juego que no era de Ansulais).
