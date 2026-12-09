@@ -288,43 +288,6 @@
     .page-loader-logo, .page-loader-dots span { animation: none; }
   }
 
-  .cookie-banner {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: -200px;
-    z-index: 250;
-    max-width: 640px;
-    margin: 0 auto;
-    background: var(--maroon-deep);
-    color: var(--beige-light);
-    border-radius: 18px;
-    padding: 20px 22px;
-    box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    transition: bottom 0.4s ease;
-  }
-
-  .cookie-banner.is-visible { bottom: 16px; }
-  .cookie-banner p { flex: 1 1 260px; font-size: 13px; line-height: 1.5; opacity: 0.85; }
-  .cookie-banner p a { text-decoration: underline; opacity: 1; }
-  .cookie-banner-actions { display: flex; gap: 10px; flex-shrink: 0; }
-
-  .cookie-banner button {
-    padding: 10px 18px;
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .cookie-accept { background: var(--beige-light); color: var(--maroon-deep); }
-  .cookie-accept:hover { background: var(--beige); }
-  .cookie-decline { background: transparent; color: var(--beige-light); opacity: 0.7; border: 1px solid rgba(253, 248, 236, 0.3); }
-  .cookie-decline:hover { opacity: 1; }
 
   .whatsapp-float {
     position: fixed;
@@ -364,11 +327,6 @@
     background: var(--beige-light);
   }
 
-  @media (min-width: 901px) {
-    .hero {
-      aspect-ratio: 16 / 9;
-    }
-  }
 
   .hero-bg {
     position: absolute;
@@ -480,6 +438,49 @@
     text-align: right;
   }
 
+  /* Hero en computador y tablet horizontal (≥ 901 px).
+     La foto tiene el sofá en el 44 % izquierdo y fondo libre a la derecha, así que el
+     texto va en la mitad derecha, centrado de arriba a abajo, sin montarse en el sofá.
+     Alto: lo que queda de pantalla bajo el menú (82 px), pero nunca más que la foto en
+     16:9 (si fuera más alto, la foto se recortaría por los lados y el sofá quedaría
+     debajo del texto) ni menos de 540 px. */
+  @media (min-width: 901px) {
+    .hero {
+      height: clamp(540px, calc(100vh - 82px), 56.25vw);
+      height: clamp(540px, calc(100svh - 82px), 56.25vw);
+    }
+
+    .hero-bg img { object-position: left 70%; }
+
+    .hero-bg::after { display: none; }
+
+    .hero-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .hero-head {
+      width: 50%;
+      margin-left: auto;
+      align-items: flex-start;
+    }
+
+    .hero-tagline,
+    .hero-desc { text-align: left; }
+
+    .hero-tagline { margin-top: 14px; }
+
+    .hero-desc {
+      max-width: 440px;
+      margin-top: 22px;
+    }
+
+    .hero-cta { margin-top: 30px; }
+  }
+
   .social-links {
     display: flex;
     align-items: center;
@@ -504,89 +505,6 @@
     width: 100%;
     height: 100%;
     display: block;
-  }
-
-  /* ---------- TRUST MARQUEE ---------- */
-  .trust-marquee {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 70%;
-    z-index: 2;
-    background: transparent;
-    padding: 0;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%);
-  }
-
-  .trust-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: trust-marquee-scroll 34s linear infinite;
-    will-change: transform;
-    backface-visibility: hidden;
-    transform: translateZ(0);
-  }
-
-  @keyframes trust-marquee-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .trust-marquee-track {
-      animation: none;
-    }
-  }
-
-  .trust-marquee-group {
-    display: flex;
-    flex-shrink: 0;
-    gap: 16px;
-    padding: 0 8px;
-  }
-
-  .trust-marquee-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 15px 28px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.32);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 6px 16px -8px rgba(36, 26, 18, 0.3);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-  }
-
-  .trust-marquee-item svg {
-    width: 24px;
-    height: 24px;
-    color: var(--maroon);
-    flex-shrink: 0;
-  }
-
-  .trust-marquee-item span {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
-
-  @media (min-width: 901px) {
-    .trust-marquee {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 68%;
-      z-index: 2;
-      background: transparent;
-      padding: 0;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 220px, #000 calc(100% - 220px), transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0, #000 220px, #000 calc(100% - 220px), transparent 100%);
-    }
   }
 
   /* ---------- QUE OFRECEMOS (scroll) ---------- */
@@ -739,11 +657,27 @@
     letter-spacing: -0.01em;
   }
 
-  @media (min-width: 901px) {
-    .quequieres {
-      margin-top: -160px;
-    }
+  /* "Ver todo el catálogo" debajo del carrusel: mismo botón del hero, en claro sobre el fondo negro. */
+  .quequieres-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 34px;
+    padding: 0 24px;
   }
+
+  .quequieres-more .quequieres-more-btn {
+    margin-top: 0;
+    background: var(--beige-light);
+    color: var(--maroon-deep);
+  }
+
+  .quequieres-more-btn:hover { background: #fff; }
+
+  .quequieres-more-btn .hero-cta-arrow {
+    background: var(--maroon-deep);
+    color: var(--beige-light);
+  }
+
 
   /* ---------- NOSOTROS ---------- */
   .nosotros {
@@ -892,7 +826,7 @@
   }
 
   .bento-stat-label {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.4;
     max-width: 260px;
   }
@@ -904,9 +838,9 @@
   }
 
   .bento-stat-dark { background: var(--maroon-deep); color: var(--beige-light); }
-  .bento-stat-dark .bento-stat-label { opacity: 0.7; }
+  .bento-stat-dark .bento-stat-label { opacity: 0.85; }
   .bento-stat-wood { background: var(--wood); color: var(--beige-light); }
-  .bento-stat-wood .bento-stat-label { opacity: 0.85; }
+  .bento-stat-wood .bento-stat-label { opacity: 0.95; }
   .bento-stat-light {
     background: #fff;
     color: var(--maroon);
@@ -918,7 +852,7 @@
     padding: 32px 40px;
   }
   .bento-stat-light .bento-stat-number { font-size: clamp(3.6rem, 6vw, 6rem); }
-  .bento-stat-light .bento-stat-label { color: rgba(36, 26, 18, 0.75); }
+  .bento-stat-light .bento-stat-label { color: rgba(36, 26, 18, 0.85); }
 
   .materiales {
     margin: 0 0 110px;
@@ -940,17 +874,19 @@
     font-size: clamp(1rem, 1.4vw, 1.15rem);
     line-height: 1.5;
     color: var(--ink);
-    opacity: 0.75;
+    opacity: 0.85;
   }
 
+  /* Madera y espuma van en tarjeta blanca (como las de Nosotros): antes eran negras
+     y, sumadas al contacto, la parte beige se sentía pesada. */
   .material-feature {
     display: flex;
     align-items: center;
     gap: 48px;
-    background: var(--maroon-deep);
+    background: #fff;
     border-radius: 28px;
     padding: 40px;
-    box-shadow: 0 30px 60px -35px rgba(26, 26, 26, 0.3);
+    box-shadow: 0 30px 60px -40px rgba(26, 26, 26, 0.35);
   }
 
   .material-feature-media {
@@ -976,15 +912,13 @@
   .material-feature-list li {
     font-size: clamp(1rem, 1.3vw, 1.1rem);
     line-height: 1.5;
-    color: var(--beige-light);
-    opacity: 0.75;
+    color: rgba(36, 26, 18, 0.8);
   }
 
   .material-feature-list li strong {
     display: block;
-    color: #fff;
+    color: var(--maroon);
     font-weight: 700;
-    opacity: 1;
     margin-bottom: 2px;
   }
 
@@ -994,17 +928,17 @@
     justify-content: space-between;
     gap: 40px;
     flex-wrap: wrap;
-    background: var(--maroon-deep);
+    background: #fff;
     border-radius: 28px;
     padding: 40px;
     margin-top: 28px;
-    box-shadow: 0 30px 60px -35px rgba(26, 26, 26, 0.3);
+    box-shadow: 0 30px 60px -40px rgba(26, 26, 26, 0.35);
   }
 
   .material-foam-text h4 {
     font-size: clamp(1.3rem, 2vw, 1.6rem);
     font-weight: 800;
-    color: #fff;
+    color: var(--maroon);
     letter-spacing: -0.01em;
     margin-bottom: 10px;
   }
@@ -1012,36 +946,44 @@
   .material-foam-text p {
     font-size: clamp(0.95rem, 1.2vw, 1.05rem);
     line-height: 1.5;
-    color: var(--beige-light);
-    opacity: 0.8;
+    color: rgba(36, 26, 18, 0.8);
     max-width: 520px;
   }
 
   .material-foam-text strong {
-    color: #fff;
+    color: var(--maroon);
     font-weight: 700;
-    opacity: 1;
   }
 
+  /* Certificaciones de la espuma: sin recuadros, solo una línea de madera a la izquierda,
+     el dato en negrilla y una explicación corta debajo. */
   .material-foam-badges {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    flex-shrink: 0;
+    gap: 20px;
+    flex: 0 0 300px;
   }
 
   .material-foam-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 18px;
-    border-radius: 100px;
-    background: rgba(253, 248, 236, 0.08);
-    border: 1px solid rgba(253, 248, 236, 0.18);
-    color: var(--beige-light);
-    font-size: 13px;
+    padding: 2px 0 2px 18px;
+    border-left: 3px solid var(--wood);
+  }
+
+  .material-foam-badge strong {
+    display: block;
+    color: var(--maroon);
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+
+  .material-foam-badge span {
+    display: block;
+    color: rgba(36, 26, 18, 0.7);
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   .nosotros-video-feature {
@@ -1088,37 +1030,6 @@
     font-weight: 800;
   }
 
-  .nosotros-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 56px 48px 0;
-  }
-
-  .nosotros-cta-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 56px;
-    border-radius: 100px;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    box-shadow: 0 14px 30px -12px rgba(26, 26, 26, 0.25);
-    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .nosotros-cta-item:hover {
-    transform: translateY(-2px);
-  }
-
-  .nosotros-cta-catalogo {
-    background: #fff;
-    color: var(--maroon);
-  }
-
   /* ---------- CONTACTO ---------- */
   .contacto {
     position: relative;
@@ -1150,7 +1061,7 @@
     font-size: clamp(1rem, 1.4vw, 1.15rem);
     line-height: 1.5;
     color: var(--beige-light);
-    opacity: 0.75;
+    opacity: 0.85;
     max-width: 560px;
   }
 
@@ -1203,7 +1114,7 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--beige-light);
-    opacity: 0.55;
+    opacity: 0.7;
     margin-bottom: 12px;
   }
 
@@ -1425,28 +1336,6 @@
       display: none;
     }
 
-    .trust-marquee-track {
-      animation-duration: 22s;
-    }
-
-    .trust-marquee-group {
-      gap: 10px;
-    }
-
-    .trust-marquee-item {
-      gap: 10px;
-      padding: 11px 20px;
-    }
-
-    .trust-marquee-item svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .trust-marquee-item span {
-      font-size: 14px;
-    }
-
     .quequieres {
       margin-top: -70px;
       padding: 44px 0 52px;
@@ -1514,7 +1403,7 @@
     .bento-photo figcaption strong { font-size: 14px; }
     .bento-stat { padding: 22px 18px; gap: 14px; }
     .bento-stat-number { font-size: 2.6rem; }
-    .bento-stat-label { font-size: 13px; }
+    .bento-stat-label { font-size: 14px; }
     .bento-stat-label strong { font-size: 15px; }
     .bento-stat-light { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 18px; }
     .bento-stat-light .bento-stat-number { font-size: 2.6rem; }
@@ -1550,8 +1439,8 @@
     }
 
     .material-foam-badges {
-      flex-direction: row;
-      flex-wrap: wrap;
+      flex: none;
+      gap: 16px;
     }
 
     .nosotros-video-feature {
@@ -1561,15 +1450,6 @@
     .nosotros-video-feature-text {
       font-size: 1.4rem;
       padding: 0 24px;
-    }
-
-    .nosotros-cta {
-      flex-direction: column;
-      padding: 40px 24px 0;
-    }
-
-    .nosotros-cta-item {
-      width: 100%;
     }
 
     .contacto {
@@ -1601,6 +1481,49 @@
       padding-bottom: 40px;
     }
 
+  }
+
+  /* ---------- HERO EN CELULAR (≤ 600 px) ----------
+     La foto vertical tiene el sofá entre el 34 % y el 78 % de su alto y abajo queda
+     blanco. Se recorta un poco ese blanco (3:5 en vez de 9:16), la frase de "sobre
+     pedido" va abajo a la derecha, debajo del sofá, y el carrusel ya no se monta
+     sobre el hero (eso era para la franja de datos, que se quitó). Va DESPUÉS del
+     bloque de celular para ganarle en la cascada. */
+  @media (max-width: 600px) {
+    .hero {
+      aspect-ratio: 3 / 5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-bg img { object-position: center top; }
+
+    .hero-bg::after { display: none; }
+
+    .hero-inner {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 22px;
+    }
+
+    .hero-head { flex: 1; }
+
+    .hero-desc {
+      display: block;
+      order: 3;
+      margin-top: auto;
+      max-width: 290px;
+      font-size: 15px;
+      line-height: 1.45;
+      opacity: 0.8;
+      text-wrap: balance; /* líneas parejas, sin una palabra sola al final */
+    }
+
+    .hero-desc-intro { display: none; }
+
+    .quequieres { margin-top: 0; }
   }
 
   /* ---------- TABLET VERTICAL (iPad parado: 601–900 px) ----------
@@ -1660,10 +1583,6 @@
       padding: 0 56px;
     }
 
-    .nosotros-cta { flex-direction: row; }
-
-    .nosotros-cta-item { width: auto; }
-
     .contacto-card { padding: 40px; }
 
     .contacto-grid {
@@ -1683,17 +1602,12 @@
   }
 
   /* ---------- TABLET HORIZONTAL / LAPTOP PEQUEÑO (901–1279 px) ----------
-     El hero de computador (16:9) queda muy bajo: el logo tapa el sofá y el botón
-     "Ver catálogo" se monta sobre la franja de datos. Aquí el hero es más alto y
-     el logo más angosto, para que todo quepa a la derecha del sofá. */
+     El hero de computador ya se acomoda solo (texto en la mitad derecha); aquí
+     solo se achica un poco la letra. */
   @media (min-width: 901px) and (max-width: 1279px) {
     .wrap { padding-left: 40px; padding-right: 40px; }
 
-    .hero { aspect-ratio: 16 / 11; }
-
-    h1.hero-logo { max-width: 66%; }
-
-    .hero-tagline { font-size: 23px; }
+    .hero-tagline { font-size: 21px; }
 
     .hero-desc {
       max-width: 400px;
@@ -1805,7 +1719,7 @@
         <p class="hero-tagline">Comodidad para tu hogar</p>
 
         <p class="hero-desc">
-          Muebles tapizados y de madera hechos para acompañar tu día a día.
+          <span class="hero-desc-intro">Muebles tapizados y de madera hechos para acompañar tu día a día.</span>
           Los fabricamos sobre pedido, con la medida, la tela y el acabado
           que escojas.
         </p>
@@ -1823,71 +1737,6 @@
 
     </div>
 
-    <div class="trust-marquee" aria-hidden="true">
-    <div class="trust-marquee-track">
-      <div class="trust-marquee-group">
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          <span>+30 años de experiencia</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 9.5l-4.4 3.9 1.3 6.1L12 16.9l-4.9 2.6 1.3-6.1L4 9.5l5.6-.9L12 3z"/></svg>
-          <span>100% hecho a mano</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3L7 10h3l-4 6h4v5h4v-5h4l-4-6h3L12 3z"/></svg>
-          <span>Madera flor morado</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          <span>Espuma certificada Espumados</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 5l8 6.5"/><path d="M6 10v9h12v-9"/></svg>
-          <span>+1000 familias</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="8" width="11" height="8" rx="1"/><path d="M13 11h4l3 3v2h-7"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>
-          <span>Instalación en tu casa</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1"/><path d="M7 9v3M11 9v3M15 9v3"/></svg>
-          <span>Fabricación sobre pedido</span>
-        </div>
-      </div>
-      <div class="trust-marquee-group">
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          <span>+30 años de experiencia</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 9.5l-4.4 3.9 1.3 6.1L12 16.9l-4.9 2.6 1.3-6.1L4 9.5l5.6-.9L12 3z"/></svg>
-          <span>100% hecho a mano</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3L7 10h3l-4 6h4v5h4v-5h4l-4-6h3L12 3z"/></svg>
-          <span>Madera flor morado</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          <span>Espuma certificada Espumados</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 5l8 6.5"/><path d="M6 10v9h12v-9"/></svg>
-          <span>+1000 familias</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="8" width="11" height="8" rx="1"/><path d="M13 11h4l3 3v2h-7"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>
-          <span>Instalación en tu casa</span>
-        </div>
-        <div class="trust-marquee-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1"/><path d="M7 9v3M11 9v3M15 9v3"/></svg>
-          <span>Fabricación sobre pedido</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   </section>
 
   <section class="quequieres">
@@ -1903,6 +1752,17 @@
       <button class="quequieres-arrow quequieres-arrow-next" type="button" aria-label="Ver siguientes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
+    </div>
+    <div class="quequieres-more">
+      <a class="hero-cta quequieres-more-btn" href="catalogo.html">
+        <span>Ver todo el catálogo</span>
+        <span class="hero-cta-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"></path>
+            <path d="M9 7h8v8"></path>
+          </svg>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -1927,7 +1787,7 @@
         </figure>
         <figure class="bento-tile bento-photo bento-almacen reveal">
           <img src="assets/nosotros_almacen.webp" alt="Almacén de Ansulais en Bogotá con comedores, alcobas y muebles exhibidos" width="900" height="1200" loading="lazy" decoding="async">
-          <figcaption><strong>Visítanos en Bogotá</strong>Crr 51 # 76-32 · Abierto todos los días</figcaption>
+          <figcaption><strong>Visítanos en Bogotá</strong>Estamos en la Crr 51 # 76-32 y abrimos todos los días.</figcaption>
         </figure>
         <div class="bento-tile bento-stat bento-stat-dark bento-stat-30 reveal">
           <span class="bento-stat-number"><span class="symbol">+</span>30</span>
@@ -1971,11 +1831,11 @@
             <h4>Espuma certificada Espumados</h4>
             <p>El relleno de nuestros sofás es espuma de alta densidad de <strong>Espumados</strong>, la empresa colombiana líder del sector con más de 45 años de trayectoria y acreditación internacional.</p>
           </div>
-          <div class="material-foam-badges">
-            <span class="material-foam-badge">Sello CertiPUR-US</span>
-            <span class="material-foam-badge">ISO 9001 · 14001 · 45001</span>
-            <span class="material-foam-badge">+45 años de trayectoria</span>
-          </div>
+          <ul class="material-foam-badges">
+            <li class="material-foam-badge"><strong>Sello CertiPUR-US</strong><span>Espuma revisada por un laboratorio independiente</span></li>
+            <li class="material-foam-badge"><strong>ISO 9001, 14001 y 45001</strong><span>Normas de calidad, ambiente y seguridad en su planta</span></li>
+            <li class="material-foam-badge"><strong>Más de 45 años</strong><span>Fabricando espuma en Colombia</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -2002,6 +1862,10 @@
             <a class="contacto-btn contacto-btn-whatsapp" href="https://wa.me/message/ISVNRLUQCE27G1" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.75 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.35 1.12h0a8.94 8.94 0 0 0 6.55-15zM12.05 19.5a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.24.78.75-2.18-.18-.28a7.42 7.42 0 1 1 13.8-3.9 7.43 7.43 0 0 1-7.42 6.77zm4.08-5.56c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05a6.06 6.06 0 0 1-1.78-1.1 6.68 6.68 0 0 1-1.23-1.53c-.13-.22 0-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.05-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.05-.6.28-.2.22-.79.77-.79 1.87s.81 2.16.92 2.31c.11.15 1.6 2.44 3.87 3.42.54.23.96.37 1.29.48.54.17 1.03.15 1.42.09.43-.06 1.31-.53 1.5-1.05.18-.51.18-.95.13-1.05-.05-.1-.2-.16-.42-.27z"/></svg>
               Escríbenos por WhatsApp
+            </a>
+            <a class="contacto-btn" href="tel:+573004928400">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 6.1 6.1l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Llámanos: 300 492 8400
             </a>
             <a class="contacto-btn" href="mailto:ansulais31@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 6.5L12 13L21 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2039,10 +1903,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="nosotros-cta">
-      <a class="nosotros-cta-item nosotros-cta-catalogo reveal" href="catalogo.html">Ver catálogo</a>
     </div>
   </section>
 
@@ -2100,20 +1960,11 @@
         <span aria-hidden="true">·</span>
         <a href="privacidad.html">Política de privacidad</a>
         <span aria-hidden="true">·</span>
-        <a href="cookies.html">Política de cookies</a>
-        <span aria-hidden="true">·</span>
         <a href="reembolsos.html">Cambios y devoluciones</a>
       </div>
     </div>
   </footer>
 
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
-    <p>Usamos cookies técnicas propias para que el sitio funcione bien. No usamos cookies de seguimiento ni de publicidad. <a href="cookies.html">Más información</a>.</p>
-    <div class="cookie-banner-actions">
-      <button type="button" class="cookie-decline" id="cookieDecline">Rechazar</button>
-      <button type="button" class="cookie-accept" id="cookieAccept">Aceptar</button>
-    </div>
-  </div>
 
   <script>
     // ---------- Page loader ----------
@@ -2151,21 +2002,6 @@
       window.location.href = 'search.html' + (q ? '?q=' + encodeURIComponent(q) : '');
     });
 
-    // ---------- Cookie banner ----------
-    (function () {
-      var KEY = 'ansulais_cookie_choice';
-      var banner = document.getElementById('cookieBanner');
-      if (!banner) return;
-      var already;
-      try { already = localStorage.getItem(KEY); } catch (e) { already = null; }
-      if (!already) banner.classList.add('is-visible');
-      function choose(value) {
-        banner.classList.remove('is-visible');
-        try { localStorage.setItem(KEY, value); } catch (e) {}
-      }
-      document.getElementById('cookieAccept').addEventListener('click', function () { choose('accepted'); });
-      document.getElementById('cookieDecline').addEventListener('click', function () { choose('declined'); });
-    })();
 
     var offerPool = [
       { name: "Sala en L Aurora", href: "catalogo-salas.html", img: "assets/catalogo/salas/salaL_basica2/sala_frente-sm.webp" },
@@ -2298,6 +2134,10 @@
     (function renderOfferScroll() {
       var track = document.getElementById('quequieresScroll');
       if (!track) return;
+      // Mismo slug que usan los catálogos para leer ?pieza= ("Sofá Cama Laurel" → "sofa-cama-laurel").
+      var slugPieza = function (str) {
+        return String(str).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      };
       var shuffled = offerPool.slice();
       for (var i = shuffled.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
@@ -2308,7 +2148,8 @@
       shuffled.slice(0, 16).forEach(function (item, index) {
         var a = document.createElement('a');
         a.className = 'quequieres-item reveal reveal-delay-' + (index % 3);
-        a.href = item.href;
+        // Lleva directo a la pieza (el catálogo la abre con ?pieza=<nombre-en-slug>).
+        a.href = item.href + '?pieza=' + slugPieza(item.name);
         a.innerHTML =
           '<img src="' + item.img + '" alt="' + item.name + '" width="600" height="600" loading="lazy" decoding="async">' +
           '<span class="quequieres-item-label">' + item.name + '</span>';

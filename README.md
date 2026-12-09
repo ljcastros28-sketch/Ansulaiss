@@ -17,7 +17,7 @@ web/                      ← todo lo que se publica
   catalogo-otros.html     Selector de "otros muebles" (TV, mesas de noche, mesas de centro + 3 próximamente)
   catalogo-muebles-tv.html, catalogo-mesas-noche.html, catalogo-mesas-centro.html   (códigos TV-xx, MN-xx, MC-xx)
   search.html             Buscador: lleva directo a la pieza, al filtro o a la sección (ver ROUTES)
-  privacidad.html, cookies.html, terminos.html, reembolsos.html   Páginas legales
+  privacidad.html, terminos.html, reembolsos.html   Páginas legales
   404.html                Página de error (enlaces con "/" inicial, se sirve en cualquier ruta)
   robots.txt, sitemap.xml Para buscadores. Agrega al sitemap cualquier página nueva
   apple-touch-icon.png    Ícono al guardar el sitio en el celular
@@ -39,7 +39,7 @@ material/                 Todo lo que la página NO usa (no se publica):
 
 ## Cómo está organizado el código
 
-Cada página es independiente: su CSS va en un `<style>` y su JS en un `<script>` dentro del mismo archivo. El header, el footer, el banner de cookies, el buscador del menú y la pantalla de carga están **duplicados a propósito** en todas las páginas, porque sin build no hay includes. Si cambias uno de esos bloques, replica el cambio en todos los `.html`.
+Cada página es independiente: su CSS va en un `<style>` y su JS en un `<script>` dentro del mismo archivo. El header, el footer, el buscador del menú y la pantalla de carga están **duplicados a propósito** en todas las páginas, porque sin build no hay includes. Si cambias uno de esos bloques, replica el cambio en todos los `.html`.
 
 Convenciones que se repiten en todas las páginas:
 - Colores como variables CSS en `:root` (`--beige-light`, `--maroon-deep`, `--wood`, etc.).

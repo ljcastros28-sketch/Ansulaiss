@@ -99,21 +99,6 @@
   @keyframes page-loader-dot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
   @media (prefers-reduced-motion: reduce) { .page-loader-logo, .page-loader-dots span { animation: none; } }
 
-  .cookie-banner {
-    position: fixed; left: 16px; right: 16px; bottom: -200px; z-index: 250;
-    max-width: 640px; margin: 0 auto; background: var(--maroon-deep); color: var(--beige-light);
-    border-radius: 18px; padding: 20px 22px; box-shadow: 0 20px 50px -16px rgba(0,0,0,0.5);
-    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; transition: bottom 0.4s ease;
-  }
-  .cookie-banner.is-visible { bottom: 16px; }
-  .cookie-banner p { flex: 1 1 260px; font-size: 13px; line-height: 1.5; opacity: 0.85; text-decoration: none; }
-  .cookie-banner p a { text-decoration: underline; color: var(--beige-light); opacity: 1; }
-  .cookie-banner-actions { display: flex; gap: 10px; flex-shrink: 0; }
-  .cookie-banner button { padding: 10px 18px; border-radius: 100px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .cookie-accept { background: var(--beige-light); color: var(--maroon-deep); }
-  .cookie-accept:hover { background: var(--beige); }
-  .cookie-decline { background: transparent; color: var(--beige-light); opacity: 0.7; border: 1px solid rgba(253, 248, 236, 0.3); }
-  .cookie-decline:hover { opacity: 1; }
 
   @media (max-width: 900px) {
     .wrap { padding-left: 24px; padding-right: 24px; } /* solo los lados: no borrar el padding vertical de .legal-hero, .footer-bottom, etc. */
@@ -214,6 +199,7 @@
         <li><strong>Tipografía de Google Fonts</strong> (Google LLC, Estados Unidos): al abrir cualquier página se hace una solicitud técnica a servidores de Google para descargar la letra del sitio.</li>
       </ul>
       <p>El sitio se sirve por conexión cifrada (HTTPS). Ninguno de estos proveedores es usado por nosotros para hacer seguimiento, analítica, publicidad o perfilamiento de visitantes.</p>
+      <p>Este sitio no usa cookies ni guarda información en tu navegador.</p>
 
       <h2>6. Tus derechos como titular de los datos</h2>
       <p>De acuerdo con la Ley 1581 de 2012, tienes derecho a:</p>
@@ -248,20 +234,11 @@
         <span aria-hidden="true">·</span>
         <a href="privacidad.html">Política de privacidad</a>
         <span aria-hidden="true">·</span>
-        <a href="cookies.html">Política de cookies</a>
-        <span aria-hidden="true">·</span>
         <a href="reembolsos.html">Cambios y devoluciones</a>
       </div>
     </div>
   </footer>
 
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
-    <p>Usamos cookies técnicas propias para que el sitio funcione bien. No usamos cookies de seguimiento ni de publicidad. <a href="cookies.html">Más información</a>.</p>
-    <div class="cookie-banner-actions">
-      <button type="button" class="cookie-decline" id="cookieDecline">Rechazar</button>
-      <button type="button" class="cookie-accept" id="cookieAccept">Aceptar</button>
-    </div>
-  </div>
 
   <script>
     function hidePageLoader() {
@@ -271,20 +248,6 @@
     window.addEventListener('load', hidePageLoader);
     setTimeout(hidePageLoader, 4000);
 
-    (function () {
-      var KEY = 'ansulais_cookie_choice';
-      var banner = document.getElementById('cookieBanner');
-      if (!banner) return;
-      var already;
-      try { already = localStorage.getItem(KEY); } catch (e) { already = null; }
-      if (!already) banner.classList.add('is-visible');
-      function choose(value) {
-        banner.classList.remove('is-visible');
-        try { localStorage.setItem(KEY, value); } catch (e) {}
-      }
-      document.getElementById('cookieAccept').addEventListener('click', function () { choose('accepted'); });
-      document.getElementById('cookieDecline').addEventListener('click', function () { choose('declined'); });
-    })();
   </script>
 
 </body>
