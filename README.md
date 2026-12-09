@@ -9,7 +9,7 @@ Sitio estático de Ansulais (muebles de madera y tapizados, Bogotá). HTML, CSS 
 
 ```
 web/                      ← todo lo que se publica
-  index.html              Home (hero, carrusel "¿Qué ofrecemos?", nosotros, materiales, contacto)
+  index.html              Inicio (portada, piezas destacadas por categoría, nosotros, materiales, contacto)
   catalogo.html           Selector de categorías
   catalogo-salas.html     Catálogo de salas y sofás   (códigos SAL-xx)
   catalogo-comedores.html Catálogo de comedores       (códigos COM-xx)
@@ -24,7 +24,7 @@ web/                      ← todo lo que se publica
   favicon.ico, favicon.svg, favicon-192.png   Ícono de la pestaña y de Google (cuadrado)
   assets/
     catalogo/<categoria>/<pieza>/<foto>.webp      foto completa (lightbox)
-    catalogo/<categoria>/<pieza>/<foto>-sm.webp   miniatura (tarjetas, carrusel, buscador)
+    catalogo/<categoria>/<pieza>/<foto>-sm.webp   miniatura (tarjetas, inicio, buscador)
     og-ansulais.jpg       Vista previa al compartir el link (1200×630)
 tools/optimizar_fotos.py  Convierte fotos a WebP optimizado (ver abajo)
 material/                 Todo lo que la página NO usa (no se publica):
@@ -55,9 +55,9 @@ Convenciones que se repiten en todas las páginas:
    ```
    Cada subcarpeta del origen se trata como una pieza. Por cada foto se generan `<nombre>.webp` y `<nombre>-sm.webp`.
 2. Agrega la pieza **al final** del array `products` del `catalogo-<categoria>.html` correspondiente. El código de artículo (ALC-01, ALC-02…) sale de la posición en la lista; si insertas en medio, cambias los códigos que los clientes ya conocen. El comentario encima del array explica cada campo.
-3. Agrega la misma pieza en `index.html` (array `offerPool`) y en `search.html` (array `catalog`, con la misma `desc` y su `filtro` = el `tag` del catálogo), usando la miniatura `-sm.webp`.
+3. Agrega la misma pieza en `search.html` (array `catalog`, con la misma `desc` y su `filtro` = el `tag` del catálogo), usando la miniatura `-sm.webp`.
 
-Las piezas están en tres lugares porque el sitio no tiene una base de datos ni un build. Si quitas una pieza, quítala también de los tres.
+Las piezas están en dos lugares porque el sitio no tiene una base de datos ni un build. Si quitas una pieza, quítala también de los dos. Las piezas destacadas del inicio (`index.html`) están escritas a mano: si quitas una de esas, cámbiala también ahí.
 
 ## Agregar una categoría nueva
 

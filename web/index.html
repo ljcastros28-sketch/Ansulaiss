@@ -6,7 +6,7 @@
 <title>Ansulais | Muebles de madera y tapizados en Bogotá</title>
 <meta name="description" content="Fabricantes de muebles tapizados y de madera en Bogotá: salas, sofás, sofás cama, comedores, alcobas, muebles de TV y mesas hechos sobre pedido, con medidas, telas y acabados a tu elección.">
 <link rel="canonical" href="https://ansulais.com/">
-<meta name="theme-color" content="#0f0f0f">
+<meta name="theme-color" content="#fdf8ec">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ansulais">
@@ -14,10 +14,10 @@
 <meta property="og:title" content="Ansulais | Muebles de madera y tapizados en Bogotá">
 <meta property="og:description" content="Fabricantes de muebles tapizados y de madera en Bogotá: salas, sofás, sofás cama, comedores, alcobas, muebles de TV y mesas hechos sobre pedido, con medidas, telas y acabados a tu elección.">
 <meta property="og:url" content="https://ansulais.com/">
-<meta property="og:image" content="https://ansulais.com/assets/og-ansulais.jpg">
+<meta property="og:image" content="https://ansulais.com/assets/og-ansulais.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sofá en madera y tela de Ansulais">
+<meta property="og:image:alt" content="Ansulais, muebles de madera y tapizados en Bogotá, con una sala de sofá gris">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -58,186 +58,71 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --beige: #f8f2de;
-    --beige-tint: #fdfbf3;
-    --beige-light: #fdf8ec;
-    --maroon: #1a1a1a;
-    --maroon-deep: #0f0f0f;
-    --maroon-hover: #2b2b2b;
-    --wood: #8a5a35;
-    --ink: #241a12;
+    --beige: #f8f2de; --beige-tint: #fdfbf3; --beige-light: #fdf8ec;
+    --maroon: #1a1a1a; --maroon-deep: #0f0f0f; --maroon-hover: #2b2b2b;
+    --wood: #8a5a35; --ink: #241a12;
+    /* Acento: terracota que va a café (títulos, botones, bloques de color) */
+    --terra: #8c3f2b; --cocoa: #3e2418;
+    --line: rgba(36, 26, 18, 0.18);
+    --photo-bg: #ece4d6;
+    --gap: 20px;
+    --nav-h: 58px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html, body {
-    overflow-x: hidden;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
   body {
-    padding-top: 82px;
-    background: var(--maroon-deep);
+    background: var(--beige-light);
     color: var(--ink);
-    font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', sans-serif;
+    font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
-  }
-
-  a { text-decoration: none; color: inherit; }
-  button { font-family: inherit; border: none; background: none; cursor: pointer; }
-
-  .wrap {
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 0 48px;
-  }
-
-  /* ---------- NAV ---------- */
-  header.nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background: var(--maroon-deep);
-    padding: 18px 0;
-  }
-
-  .nav-inner {
+    /* el pie café siempre llega al fondo de la pantalla, aunque la página sea corta */
+    min-height: 100vh;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    flex-direction: column;
+  }
+  main { flex-grow: 1; }
+
+  a { color: inherit; text-decoration: none; }
+  /* color explícito: sin él, Safari de iPhone pinta los botones de azul */
+  button { font-family: inherit; border: none; background: none; cursor: pointer; color: var(--ink); }
+  img, video { display: block; max-width: 100%; }
+
+  .wrap { max-width: 1360px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }
+
+  .grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
   }
 
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--beige-light);
-  }
-
-  .logo-icon {
-    display: block;
-    height: 34px;
-    width: auto;
-    flex-shrink: 0;
-  }
-
-  .logo-icon svg {
-    display: block;
-    height: 100%;
-    width: auto;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-  }
-
-  .nav-links a {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--beige-light);
-    opacity: 0.7;
-    transition: opacity 0.2s ease;
-  }
-
-  .nav-links a:hover {
-    opacity: 1;
-  }
-
-  .nav-links a.is-featured {
-    opacity: 1;
-    font-weight: 700;
-    color: var(--beige-light);
-    position: relative;
-    padding-bottom: 2px;
-  }
-
-  .nav-links a.is-featured::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -6px;
-    height: 2px;
-    background: var(--beige-light);
-    border-radius: 2px;
-  }
-
-  .nav-search {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-    background: rgba(253, 248, 236, 0.08);
-    border: 1px solid rgba(253, 248, 236, 0.18);
-    border-radius: 100px;
-    padding: 6px 6px 6px 16px;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .nav-search:focus-within {
-    border-color: rgba(253, 248, 236, 0.4);
-    background: rgba(253, 248, 236, 0.12);
-  }
-
-  .nav-search input {
-    width: 140px;
-    background: none;
-    border: none;
-    outline: none;
-    color: var(--beige-light);
-    font-family: inherit;
-    font-size: 14px;
-  }
-
-  .nav-search input::placeholder {
-    color: var(--beige-light);
-    opacity: 0.5;
-  }
-
-  .nav-search button {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--beige-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.2s ease;
-  }
-
-  .nav-search button:hover {
-    background: var(--beige);
-  }
-
-  .nav-search button svg {
-    width: 15px;
-    height: 15px;
-    color: var(--maroon-deep);
-  }
+  /* Las secciones con id quedan visibles debajo del menú fijo al saltar a ellas */
+  [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
   .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    z-index: 1000;
-    background: var(--beige-light);
-    color: var(--maroon-deep);
-    padding: 12px 20px;
-    border-radius: 0 0 10px 0;
-    font-weight: 700;
+    position: absolute; left: 16px; top: -60px; z-index: 400;
+    background: var(--ink); color: var(--beige-light);
+    padding: 10px 16px; font-weight: 600;
   }
+  .skip-link:focus { top: 12px; }
 
-  .skip-link:focus { left: 0; }
+  /* Enlace con flecha ↘ */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .arrow-link svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.2s ease; }
+  .arrow-link:hover { color: var(--terra); }
+  .arrow-link:hover svg { transform: translate(3px, 3px); }
 
+  /* ---------- CARGANDO ---------- */
   .page-loader {
     position: fixed;
     inset: 0;
@@ -247,1395 +132,762 @@
     align-items: center;
     justify-content: center;
     gap: 18px;
-    background: var(--maroon-deep);
+    background: var(--beige-light);
     transition: opacity 0.4s ease, visibility 0.4s ease;
   }
-
   .page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-
-  .page-loader-logo {
-    width: 52px;
-    height: auto;
-    color: var(--beige-light);
-    animation: page-loader-pulse 1.4s ease-in-out infinite;
-  }
-
-  @keyframes page-loader-pulse {
-    0%, 100% { opacity: 0.55; transform: scale(0.94); }
-    50% { opacity: 1; transform: scale(1); }
-  }
-
+  .page-loader-logo { width: 44px; height: auto; color: var(--terra); animation: page-loader-pulse 1.4s ease-in-out infinite; }
+  @keyframes page-loader-pulse { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1); } }
   .page-loader-dots { display: flex; gap: 8px; }
-
-  .page-loader-dots span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--beige-light);
-    opacity: 0.4;
-    animation: page-loader-dot 1.1s ease-in-out infinite;
-  }
-
+  .page-loader-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); opacity: 0.4; animation: page-loader-dot 1.1s ease-in-out infinite; }
   .page-loader-dots span:nth-child(2) { animation-delay: 0.15s; }
   .page-loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes page-loader-dot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .page-loader-logo, .page-loader-dots span { animation: none; } }
 
-  @keyframes page-loader-dot {
-    0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
-    40% { opacity: 1; transform: translateY(-4px); }
+  /* ---------- MENÚ ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--beige-light);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .page-loader-logo, .page-loader-dots span { animation: none; }
+  .nav-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--nav-h);
+    border-bottom: 1px solid var(--ink);
   }
 
+  .nav-logo { display: flex; align-items: center; color: var(--ink); }
+  .nav-logo svg { height: 15px; width: auto; }
 
+  .nav-links { display: flex; gap: 56px; }
+
+  .nav-links a,
+  .nav-wa,
+  .menu-toggle {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .nav-links a:hover,
+  .nav-wa:hover { opacity: 0.6; }
+  .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: var(--terra); }
+
+  .nav-right { display: flex; align-items: center; gap: 28px; }
+
+  /* Buscador del menú: en computador es un campo pequeño; en celular, una lupa que lo abre */
+  .nav-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.2s ease;
+  }
+  .nav-search:focus-within { border-color: var(--ink); }
+
+  .nav-search input {
+    width: 118px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 5px 0;
+    outline: none;
+  }
+  .nav-search input::placeholder {
+    color: var(--ink);
+    opacity: 1;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-search button { display: flex; padding: 4px 0 4px 4px; }
+  .nav-search svg { width: 15px; height: 15px; }
+
+  .menu-toggle { display: none; }
+
+  /* ---------- WHATSAPP FLOTANTE ---------- */
   .whatsapp-float {
     position: fixed;
     right: 24px;
     bottom: 24px;
     z-index: 50;
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
-    background: var(--beige-light);
+    background: var(--terra);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.45);
-    transition: background 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease;
+  }
+  .whatsapp-float:hover { transform: translateY(-3px); }
+  .whatsapp-float svg { width: 27px; height: 27px; fill: var(--beige-light); }
+
+  /* ---------- TÍTULOS DE PÁGINA ---------- */
+  .page-head { padding-top: 40px; }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 22px;
+  }
+  .crumbs a { opacity: 0.55; }
+  .crumbs a:hover { opacity: 1; }
+  .crumbs span[aria-hidden] { opacity: 0.35; }
+  .crumbs > span:last-child { color: var(--terra); }
+
+  .page-title {
+    color: var(--terra);
+    font-size: clamp(2.8rem, 8.6vw, 8rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
   }
 
-  .whatsapp-float:hover {
-    background: var(--beige);
-    transform: translateY(-3px);
+  .page-intro { margin-top: 26px; align-items: end; }
+  .page-note { grid-column: 1 / 3; font-size: 15px; line-height: 1.55; max-width: 520px; }
+  .page-count {
+    grid-column: 4;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
-  .whatsapp-float svg {
-    width: 28px;
-    height: 28px;
-    fill: var(--maroon-deep);
+  /* Cierre de página: frase + enlace a WhatsApp */
+  /* Bloque terracota a todo el ancho, pegado al pie café */
+  .page-cta {
+    margin-top: 120px;
+    padding: 72px 0 80px;
+    background: linear-gradient(135deg, var(--terra) 0%, #5c2b1d 100%);
+    color: var(--beige-light);
+  }
+  .page-cta-grid { align-items: end; }
+  .page-cta .arrow-link { color: var(--beige-light); }
+  .page-cta .arrow-link:hover { color: var(--beige-light); opacity: 0.8; }
+  .page-cta ~ .pie { margin-top: 0; }
+  .page-cta-text { grid-column: 1 / 3; font-size: clamp(22px, 2.4vw, 32px); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; max-width: 560px; }
+  .page-cta .arrow-link { grid-column: 3 / 5; justify-self: end; text-align: right; }
+
+  /* ---------- PIE DE PÁGINA ---------- */
+  /* Pie café: cierra cada página con un bloque de color */
+  .pie { margin-top: 120px; padding: 64px 0 36px; background: var(--cocoa); color: var(--beige-light); }
+
+  .pie-top {
+    padding-bottom: 56px;
+    row-gap: 36px;
   }
 
-  .menu-toggle {
-    display: none;
+  .pie-logo { display: inline-flex; color: var(--beige-light); }
+  .pie-logo svg { height: 18px; width: auto; }
+  .pie-brand p { margin-top: 14px; font-size: 14px; line-height: 1.5; max-width: 240px; }
+
+  .pie-title {
+    color: #d4a58e;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
   }
 
-  /* ---------- HERO ---------- */
-  .hero {
+  .pie-col a,
+  .pie-col p:not(.pie-title) { display: block; font-size: 14px; line-height: 1.7; }
+  .pie-col a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .pie-redes { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
+
+  .pie-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid rgba(253, 248, 236, 0.22);
+    font-size: 12px;
+  }
+  .pie-inner p, .pie-legal a { opacity: 0.8; }
+  .pie-legal a:hover { opacity: 1; }
+
+  .pie-legal { display: flex; gap: 8px 28px; flex-wrap: wrap; }
+  .pie-legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- APARICIÓN AL HACER SCROLL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(.22,.61,.36,1), transform 0.7s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* Fotos: sin arrastrarlas ni el "mantener presionado → guardar" de iPhone */
+  img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
+  /* ---------- PORTADA ---------- */
+  .top { padding-top: 44px; }
+
+  .top-brand {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .top-logo { flex: 0 1 76%; color: var(--terra); line-height: 0; }
+  .top-logo svg { width: 100%; height: auto; }
+
+  .top-side {
+    flex-shrink: 0;
+    padding-top: 0.6%;
+    font-size: clamp(16px, 1.9vw, 27px);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    text-align: right;
+    letter-spacing: -0.01em;
+  }
+
+  .top-facts {
+    margin-top: 22px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* Foto grande de la portada con el texto y el botón encima, abajo a la derecha */
+  .top-hero {
     position: relative;
+    margin-top: 40px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: var(--beige-light);
+    background: #cdb9a3;
   }
 
+  .top-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; }
 
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .hero-bg img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center center;
-  }
-
-  .hero-bg::after {
+  .top-hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(253, 248, 236, 0) 86%, var(--beige-light) 100%);
+    background: linear-gradient(200deg, rgba(40, 20, 10, 0) 40%, rgba(40, 20, 10, 0.78) 100%);
     pointer-events: none;
   }
 
-  .hero-inner {
-    position: relative;
+  .top-hero-text {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
     z-index: 1;
-    padding-top: 56px;
-    padding-bottom: 70px;
-  }
-
-  .hero-head {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    min-width: 0;
-  }
-
-  h1.hero-logo {
-    display: block;
-    width: 100%;
-    max-width: 1100px;
-    min-width: 0;
-    color: var(--maroon);
-  }
-
-  h1.hero-logo svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .hero-tagline {
-    display: block;
-    color: var(--ink);
-    opacity: 0.6;
-    font-size: 27px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    text-transform: lowercase;
+    gap: 20px;
+    max-width: 360px;
     text-align: right;
-    margin-top: 10px;
+    color: var(--beige-light);
   }
+  .top-hero-text p { font-size: 18px; line-height: 1.45; font-weight: 500; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
 
-  .hero-cta {
+  .hero-btn {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    margin-top: 22px;
-    padding: 8px 8px 8px 22px;
-    border-radius: 100px;
-    background: var(--maroon);
-    color: var(--beige-light);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    box-shadow: 0 16px 30px -14px rgba(26, 26, 26, 0.3);
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-
-  .hero-cta:hover {
-    transform: translateY(-2px);
-    background: var(--maroon-hover);
-  }
-
-  .hero-cta-arrow {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+    gap: 10px;
+    padding: 15px 24px;
     background: var(--beige-light);
-    color: var(--maroon);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    color: var(--cocoa);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .hero-btn svg { width: 15px; height: 15px; }
+  .hero-btn:hover { background: var(--terra); color: var(--beige-light); }
+
+  /* ---------- COLECCIONES ---------- */
+  .coleccion { padding-top: 110px; }
+
+  .seccion-title {
+    color: var(--terra);
+    font-size: clamp(2.6rem, 6.4vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 44px;
   }
 
-  .hero-cta-arrow svg {
-    width: 14px;
-    height: 14px;
+  /* La altura de cada foto sale del ancho de una columna (unidades cqw), así una
+     foto ancha (2 columnas) mide lo mismo de alto que las cuadradas de al lado. */
+  .coleccion-grid {
+    container-type: inline-size;
+    grid-auto-flow: dense;
+    row-gap: 36px;
   }
 
-  .hero-desc {
-    max-width: 480px;
-    margin-top: 18px;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--ink);
-    opacity: 0.75;
-    text-align: right;
-  }
+  .pieza { display: block; min-width: 0; }
 
-  /* Hero en computador y tablet horizontal (≥ 901 px).
-     La foto tiene el sofá en el 44 % izquierdo y fondo libre a la derecha, así que el
-     texto va en la mitad derecha, centrado de arriba a abajo, sin montarse en el sofá.
-     Alto: lo que queda de pantalla bajo el menú (82 px), pero nunca más que la foto en
-     16:9 (si fuera más alto, la foto se recortaría por los lados y el sofá quedaría
-     debajo del texto) ni menos de 540 px. */
-  @media (min-width: 901px) {
-    .hero {
-      height: clamp(540px, calc(100vh - 82px), 56.25vw);
-      height: clamp(540px, calc(100svh - 82px), 56.25vw);
-    }
-
-    .hero-bg img { object-position: left 70%; }
-
-    .hero-bg::after { display: none; }
-
-    .hero-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      padding-top: 0;
-      padding-bottom: 0;
-    }
-
-    .hero-head {
-      width: 50%;
-      margin-left: auto;
-      align-items: flex-start;
-    }
-
-    .hero-tagline,
-    .hero-desc { text-align: left; }
-
-    .hero-tagline { margin-top: 14px; }
-
-    .hero-desc {
-      max-width: 440px;
-      margin-top: 22px;
-    }
-
-    .hero-cta { margin-top: 30px; }
-  }
-
-  .social-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 26px;
-    color: var(--beige-light);
-  }
-
-  .social-links a {
-    display: flex;
-    width: 34px;
-    height: 34px;
-    opacity: 0.85;
-    transition: opacity 0.2s ease;
-  }
-
-  .social-links a:hover {
-    opacity: 1;
-  }
-
-  .social-links svg {
-    width: 100%;
-    height: 100%;
+  .pieza-media {
+    position: relative;
     display: block;
-  }
-
-  /* ---------- QUE OFRECEMOS (scroll) ---------- */
-  .quequieres {
-    position: relative;
-    z-index: 3;
-    background: var(--maroon-deep);
-    padding: 70px 0;
+    height: calc((100cqw - 3 * var(--gap)) / 4);
     overflow: hidden;
+    background: var(--photo-bg);
   }
 
-  .quequieres-head {
-    max-width: 1200px;
-    margin: 0 auto 40px;
-    padding: 0 48px;
-    text-align: center;
-  }
-
-  .quequieres-title {
-    color: var(--beige-light);
-    font-size: clamp(2.4rem, 5.2vw, 4.6rem);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-    margin-bottom: 16px;
-  }
-
-  .quequieres-sub {
-    max-width: 620px;
-    margin: 0 auto;
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
-    line-height: 1.6;
-    color: rgba(253, 248, 236, 0.7);
-  }
-
-  .quequieres-scroll-outer {
-    position: relative;
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 0 48px;
-  }
-
-  .quequieres-scroll {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    /* pan-x pan-y: el dedo mueve el carrusel de lado y la página hacia abajo.
-       overscroll-x: al llegar al final del carrusel no "regresa" de página en el celular.
-       No usar overscroll-behavior-y aquí: atrapa la rueda del mouse y la página no baja. */
-    touch-action: pan-x pan-y;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 4px 0 12px;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
-  }
-
-  .quequieres-scroll::-webkit-scrollbar {
-    display: none;
-  }
-
-  .quequieres-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--beige-light);
-    color: var(--maroon-deep);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.55);
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-
-  .quequieres-arrow:hover {
-    background: var(--beige);
-  }
-
-  .quequieres-arrow svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .quequieres-arrow-prev {
-    left: 14px;
-  }
-
-  .quequieres-arrow-next {
-    right: 14px;
-  }
-
-  .quequieres-item {
-    position: relative;
-    flex: 0 0 auto;
-    width: min(290px, 70vw);
-    aspect-ratio: 3 / 4;
-    border-radius: 18px;
-    overflow: hidden;
-    display: block;
-    scroll-snap-align: center;
-    transition: transform 0.3s ease;
-    box-shadow:
-      inset 0 0 30px 4px rgba(0, 0, 0, 0.22),
-      inset 0 0 0 1px rgba(0, 0, 0, 0.15);
-  }
-
-  .quequieres-item:hover {
-    transform: translateY(-4px);
-  }
-
-  .quequieres-item img,
-  .quequieres-item-label {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-
-  .quequieres-item img {
-    position: absolute;
-    inset: 0;
+  .pieza-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
   }
 
-  .quequieres-item:hover img {
-    transform: scale(1.06);
-  }
+  .pieza:hover .pieza-media img { transform: scale(1.04); }
 
-  .quequieres-item-label {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    padding: 28px 16px 14px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
-    color: var(--beige-light);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
+  .pieza-wide { grid-column: span 2; }
 
-  /* "Ver todo el catálogo" debajo del carrusel: mismo botón del hero, en claro sobre el fondo negro. */
-  .quequieres-more {
+  .pieza-info {
     display: flex;
-    justify-content: center;
-    margin-top: 34px;
-    padding: 0 24px;
-  }
-
-  .quequieres-more .quequieres-more-btn {
-    margin-top: 0;
-    background: var(--beige-light);
-    color: var(--maroon-deep);
-  }
-
-  .quequieres-more-btn:hover { background: #fff; }
-
-  .quequieres-more-btn .hero-cta-arrow {
-    background: var(--maroon-deep);
-    color: var(--beige-light);
-  }
-
-
-  /* ---------- NOSOTROS ---------- */
-  .nosotros {
-    position: relative;
-    z-index: 3;
-    background: var(--beige-light);
-  }
-
-  .nosotros-intro {
-    padding-top: 64px;
-  }
-
-  .nosotros-intro-title {
-    color: var(--maroon);
-    font-size: clamp(2.6rem, 7vw, 6.4rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
-  }
-
-  .nosotros-lead {
-    padding-top: 28px;
-    padding-bottom: 40px;
-  }
-
-  .nosotros-lead p {
-    max-width: 700px;
-    font-size: clamp(1.4rem, 2.4vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: rgba(36, 26, 18, 0.75);
-  }
-
-  @media (min-width: 900px) {
-    .nosotros-lead p {
-      max-width: none;
-      font-size: 2.6rem;
-    }
-  }
-
-  .nosotros-lead strong {
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  /* Nosotros: cuadrícula "bento" de fotos, texto y cifras.
-     Escritorio: 4 columnas × 3 filas, cada pieza ubicada a mano con grid-column / grid-row.
-     Celular y tablet (≤ 900 px): 2 columnas en el orden del HTML. */
-  .nosotros-bento {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: minmax(250px, auto);
-    gap: 18px;
-    margin: 50px 0 110px;
-  }
-
-  .bento-tile {
-    position: relative;
-    overflow: hidden;
-    border-radius: 24px;
-    margin: 0;
-  }
-
-  .bento-text {
-    grid-column: 2 / 4;
-    grid-row: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 40px;
-    background: #fff;
-    box-shadow: 0 30px 60px -40px rgba(26, 26, 26, 0.35);
-  }
-
-  .bento-text p {
-    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-    line-height: 1.45;
-    color: rgba(36, 26, 18, 0.85);
-  }
-
-  .bento-text strong {
-    font-weight: 700;
-    color: var(--maroon);
-  }
-
-  .bento-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s ease;
-  }
-
-  .bento-photo:hover img { transform: scale(1.04); }
-
-  .bento-photo figcaption {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 60px 24px 22px;
-    background: linear-gradient(to top, rgba(15, 15, 15, 0.82), rgba(15, 15, 15, 0));
-    color: var(--beige-light);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  .bento-photo figcaption strong {
-    display: block;
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .bento-taller { grid-column: 1; grid-row: 1 / 3; }
-  .bento-almacen { grid-column: 4; grid-row: 1 / 3; }
-  .bento-lijado { grid-column: 1 / 3; grid-row: 3; }
-  .bento-lijado img { object-position: 50% 12%; }
-  .bento-stat-30 { grid-column: 2; grid-row: 2; }
-  .bento-stat-1000 { grid-column: 3; grid-row: 2; }
-  .bento-stat-100 { grid-column: 3 / 5; grid-row: 3; }
-
-  .bento-stat {
-    display: flex;
-    flex-direction: column;
     justify-content: space-between;
-    gap: 20px;
-    padding: 32px;
-  }
-
-  .bento-stat-number {
-    display: flex;
-    align-items: baseline;
-    gap: 3px;
-    font-size: clamp(3rem, 4.6vw, 4.6rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-
-  .bento-stat-number .symbol {
-    font-weight: 400;
-    font-size: 0.5em;
-  }
-
-  .bento-stat-label {
-    font-size: 16px;
-    line-height: 1.4;
-    max-width: 260px;
-  }
-
-  .bento-stat-label strong {
-    display: block;
-    font-size: 17px;
-    margin-bottom: 4px;
-  }
-
-  .bento-stat-dark { background: var(--maroon-deep); color: var(--beige-light); }
-  .bento-stat-dark .bento-stat-label { opacity: 0.85; }
-  .bento-stat-wood { background: var(--wood); color: var(--beige-light); }
-  .bento-stat-wood .bento-stat-label { opacity: 0.95; }
-  .bento-stat-light {
-    background: #fff;
-    color: var(--maroon);
-    box-shadow: 0 30px 60px -40px rgba(26, 26, 26, 0.35);
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 36px;
-    padding: 32px 40px;
-  }
-  .bento-stat-light .bento-stat-number { font-size: clamp(3.6rem, 6vw, 6rem); }
-  .bento-stat-light .bento-stat-label { color: rgba(36, 26, 18, 0.85); }
-
-  .materiales {
-    margin: 0 0 110px;
-  }
-
-  .materiales-head {
-    margin: 0 0 40px;
-  }
-
-  .materiales-head h3 {
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
-  }
-
-  .materiales-head p {
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
-    line-height: 1.5;
-    color: var(--ink);
-    opacity: 0.85;
-  }
-
-  /* Madera y espuma van en tarjeta blanca (como las de Nosotros): antes eran negras
-     y, sumadas al contacto, la parte beige se sentía pesada. */
-  .material-feature {
-    display: flex;
-    align-items: center;
-    gap: 48px;
-    background: #fff;
-    border-radius: 28px;
-    padding: 40px;
-    box-shadow: 0 30px 60px -40px rgba(26, 26, 26, 0.35);
-  }
-
-  .material-feature-media {
-    flex: 0 0 440px;
-  }
-
-  .material-feature-media img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    display: block;
-    border-radius: 18px;
-  }
-
-  .material-feature-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .material-feature-list li {
-    font-size: clamp(1rem, 1.3vw, 1.1rem);
-    line-height: 1.5;
-    color: rgba(36, 26, 18, 0.8);
-  }
-
-  .material-feature-list li strong {
-    display: block;
-    color: var(--maroon);
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-
-  .material-foam {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    flex-wrap: wrap;
-    background: #fff;
-    border-radius: 28px;
-    padding: 40px;
-    margin-top: 28px;
-    box-shadow: 0 30px 60px -40px rgba(26, 26, 26, 0.35);
-  }
-
-  .material-foam-text h4 {
-    font-size: clamp(1.3rem, 2vw, 1.6rem);
-    font-weight: 800;
-    color: var(--maroon);
-    letter-spacing: -0.01em;
-    margin-bottom: 10px;
-  }
-
-  .material-foam-text p {
-    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-    line-height: 1.5;
-    color: rgba(36, 26, 18, 0.8);
-    max-width: 520px;
-  }
-
-  .material-foam-text strong {
-    color: var(--maroon);
-    font-weight: 700;
-  }
-
-  /* Certificaciones de la espuma: sin recuadros, solo una línea de madera a la izquierda,
-     el dato en negrilla y una explicación corta debajo. */
-  .material-foam-badges {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    flex: 0 0 300px;
-  }
-
-  .material-foam-badge {
-    padding: 2px 0 2px 18px;
-    border-left: 3px solid var(--wood);
-  }
-
-  .material-foam-badge strong {
-    display: block;
-    color: var(--maroon);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin-bottom: 2px;
-  }
-
-  .material-foam-badge span {
-    display: block;
-    color: rgba(36, 26, 18, 0.7);
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  .nosotros-video-feature {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: clamp(320px, 43.75vw, 620px);
-    overflow: hidden;
-  }
-
-  .nosotros-video-feature-media {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .nosotros-video-feature-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(10, 10, 10, 0.4);
-  }
-
-  .nosotros-video-feature-text {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 32px;
-    text-align: center;
-    color: #fff;
-    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  }
-
-  .nosotros-video-feature-text strong {
-    font-weight: 800;
-  }
-
-  /* ---------- CONTACTO ---------- */
-  .contacto {
-    position: relative;
-    z-index: 3;
-    background: var(--beige-light);
-    padding: 90px 0 110px;
-  }
-
-  .contacto-card {
-    background: var(--maroon-deep);
-    border-radius: 28px;
-    padding: 56px;
-    box-shadow: 0 30px 60px -35px rgba(26, 26, 26, 0.3);
-  }
-
-  .contacto-head {
-    margin: 0 0 40px;
-  }
-
-  .contacto-head h2 {
-    font-size: clamp(2rem, 3.4vw, 3rem);
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
-  }
-
-  .contacto-head p {
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
-    line-height: 1.5;
-    color: var(--beige-light);
-    opacity: 0.85;
-    max-width: 560px;
-  }
-
-  .contacto-grid {
-    display: flex;
-    gap: 56px;
     align-items: flex-start;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
-  .contacto-buttons {
+  .pieza-name { font-weight: 600; }
+  .pieza-name small { display: block; font-size: 12px; font-weight: 400; opacity: 0.7; }
+  .pieza-code { flex-shrink: 0; font-weight: 500; opacity: 0.7; }
+
+  /* Ubicación en computador: el mismo ritmo irregular de la referencia */
+  .c1 { grid-column: 1; } .c2 { grid-column: 2; } .c3 { grid-column: 3; } .c4 { grid-column: 4; }
+  .c12 { grid-column: 1 / 3; } .c23 { grid-column: 2 / 4; } .c34 { grid-column: 3 / 5; }
+
+  .coleccion-more {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 34px;
+  }
+
+  /* Otros muebles */
+  .otros { padding-top: 110px; }
+  .otros-grid { align-items: end; }
+  .otros-text {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    flex: 1 1 380px;
+    gap: 26px;
   }
-
-  .contacto-btn {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 18px 24px;
-    border-radius: 100px;
-    background: rgba(253, 248, 236, 0.06);
-    border: 1px solid rgba(253, 248, 236, 0.14);
-    color: var(--beige-light);
-    font-size: 15px;
-    font-weight: 600;
-    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .contacto-btn:hover {
-    background: rgba(253, 248, 236, 0.12);
-    border-color: rgba(253, 248, 236, 0.28);
-    transform: translateY(-2px);
-  }
-
-  .contacto-btn svg {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-  }
-
-  .contacto-info {
-    flex: 1 1 260px;
-  }
-
-  .contacto-info h4 {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--beige-light);
-    opacity: 0.7;
-    margin-bottom: 12px;
-  }
-
-  .contacto-info h4:not(:first-child) {
-    margin-top: 32px;
-  }
-
-  .contacto-info p {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--beige-light);
-    opacity: 0.85;
-  }
-
-  /* ---------- FOOTER ---------- */
-  .site-footer {
-    position: relative;
-    z-index: 3;
-    background: var(--maroon-deep);
-    color: var(--beige-light);
-    padding-top: 80px;
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 60px;
-    padding-bottom: 60px;
-  }
-
-  .footer-logo-icon {
-    display: block;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 20px;
-  }
-
-  .footer-logo-icon svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .footer-tagline {
-    font-size: 15px;
-    line-height: 1.5;
-    opacity: 0.75;
-    max-width: 320px;
-    margin-bottom: 24px;
-  }
-
-  .footer-col h4 {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    opacity: 0.55;
-    margin-bottom: 18px;
-  }
-
-  .footer-col a,
-  .footer-col p {
-    display: block;
-    color: var(--beige-light);
-    opacity: 0.8;
-    font-size: 15px;
-    line-height: 1.9;
-    transition: opacity 0.2s ease;
-  }
-
-  .footer-col a:hover { opacity: 1; }
-
-  .footer-bottom {
-    border-top: 1px solid rgba(253, 248, 236, 0.12);
-    padding: 24px 0 32px;
-    text-align: center;
-    font-size: 13px;
-    opacity: 0.5;
-  }
-
-  .footer-bottom a { opacity: 0.85; }
-  .footer-bottom a:hover { opacity: 1; }
-
-  .footer-legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 14px;
-    margin-top: 10px;
-  }
-
-  /* ---------- SCROLL REVEAL ---------- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(36px);
-    transition: opacity 0.8s cubic-bezier(.22,.61,.36,1), transform 0.8s cubic-bezier(.22,.61,.36,1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-delay-1 { transition-delay: 0.12s; }
-  .reveal-delay-2 { transition-delay: 0.24s; }
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 900px) {
-    .wrap { padding-left: 24px; padding-right: 24px; } /* solo los lados: no borrar el padding vertical de .legal-hero, .footer-bottom, etc. */
-
-
-    .nav-inner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-    }
-
-    .logo { justify-self: center; }
-
-    .menu-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      justify-self: start;
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .menu-toggle svg {
-      width: 24px;
-      height: 24px;
-      stroke: var(--beige-light);
-    }
-
-    .nav-search {
-      justify-self: end;
-      padding: 6px;
-      border: none;
-      background: none;
-      position: relative;
-    }
-
-    .nav-search input {
-      position: absolute;
-      right: 42px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 0;
-      opacity: 0;
-      padding: 0;
-      pointer-events: none;
-      background: var(--maroon-deep);
-      border: 1px solid rgba(253, 248, 236, 0.25);
-      border-radius: 100px;
-      transition: width 0.25s ease, opacity 0.2s ease, padding 0.25s ease;
-    }
-
-    .nav-search.is-open input {
-      width: 170px;
-      opacity: 1;
-      padding: 10px 14px;
-      pointer-events: auto;
-    }
-
-    .whatsapp-float {
-      right: 16px;
-      bottom: 16px;
-      width: 52px;
-      height: 52px;
-    }
-
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 22px;
-      background: var(--maroon-deep);
-      padding: 26px 24px 30px;
-      border-top: 1px solid rgba(253, 248, 236, 0.12);
-    }
-
-    .nav-links.open { display: flex; }
-
-    .nav-links a { font-size: 17px; }
-
-    .nav-home-only { display: none; }
-
-    .hero {
-      aspect-ratio: 9 / 16;
-    }
-
-    .hero-inner {
-      padding-top: 36px;
-      padding-bottom: 56px;
-    }
-
-    .hero-tagline {
-      font-size: 16px;
-      margin-top: 8px;
-    }
-
-    .hero-cta {
-      margin-top: 16px;
-      padding: 6px 6px 6px 18px;
-      font-size: 13px;
-    }
-
-    .hero-cta-arrow {
-      width: 28px;
-      height: 28px;
-    }
-
-    .hero-desc {
-      display: none;
-    }
-
-    .quequieres {
-      margin-top: -70px;
-      padding: 44px 0 52px;
-    }
-
-    .quequieres-head {
-      margin-bottom: 26px;
-      padding: 0 24px;
-    }
-
-    .quequieres-title { font-size: 2.1rem; }
-
-    .quequieres-sub { font-size: 15px; }
-
-    .quequieres-scroll-outer {
-      padding: 0 24px;
-    }
-
-    .quequieres-arrow {
-      display: none;
-    }
-
-    .quequieres-scroll {
-      gap: 12px;
-      padding: 4px 0 12px;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
-    }
-
-    .quequieres-item {
-      width: min(170px, 62vw);
-    }
-
-    .quequieres-item-label {
-      font-size: 12px;
-      padding: 22px 12px 10px;
-    }
-
-    .nosotros-intro {
-      padding-top: 40px;
-    }
-
-    .nosotros-lead {
-      padding-top: 20px;
-      padding-bottom: 30px;
-    }
-
-    .nosotros-bento {
-      grid-template-columns: 1fr 1fr;
-      grid-auto-rows: auto;
-      gap: 12px;
-      margin: 30px 0 60px;
-    }
-
-    .nosotros-bento > .bento-tile { grid-column: auto; grid-row: auto; }
-    .nosotros-bento > .bento-text,
-    .nosotros-bento > .bento-lijado,
-    .nosotros-bento > .bento-stat-100 { grid-column: 1 / -1; }
-
-    .bento-tile { border-radius: 18px; }
-    .bento-text { padding: 26px 22px; }
-    .bento-photo { aspect-ratio: 3 / 4; }
-    .bento-lijado { aspect-ratio: 16 / 10; }
-    .bento-photo figcaption { padding: 46px 14px 14px; font-size: 12px; }
-    .bento-photo figcaption strong { font-size: 14px; }
-    .bento-stat { padding: 22px 18px; gap: 14px; }
-    .bento-stat-number { font-size: 2.6rem; }
-    .bento-stat-label { font-size: 14px; }
-    .bento-stat-label strong { font-size: 15px; }
-    .bento-stat-light { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 18px; }
-    .bento-stat-light .bento-stat-number { font-size: 2.6rem; }
-
-    .materiales {
-      margin: 0 0 60px;
-    }
-
-    .materiales-head {
-      margin-bottom: 28px;
-    }
-
-    .material-feature {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 24px;
-      padding: 24px;
-      border-radius: 20px;
-    }
-
-    .material-feature-media {
-      flex: 0 0 auto;
-      width: 100%;
-    }
-
-    .material-foam {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 24px;
-      padding: 24px;
-      border-radius: 20px;
-      margin-top: 20px;
-    }
-
-    .material-foam-badges {
-      flex: none;
-      gap: 16px;
-    }
-
-    .nosotros-video-feature {
-      height: 125vw;
-    }
-
-    .nosotros-video-feature-text {
-      font-size: 1.4rem;
-      padding: 0 24px;
-    }
-
-    .contacto {
-      padding: 56px 0 64px;
-    }
-
-    .contacto-card {
-      padding: 32px 24px;
-      border-radius: 20px;
-    }
-
-    .contacto-grid {
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .contacto-buttons,
-    .contacto-info {
-      flex: none;
-    }
-
-    .site-footer {
-      padding-top: 56px;
-    }
-
-    .footer-top {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding-bottom: 40px;
-    }
-
-  }
-
-  /* ---------- HERO EN CELULAR (≤ 600 px) ----------
-     La foto vertical tiene el sofá entre el 34 % y el 78 % de su alto y abajo queda
-     blanco. Se recorta un poco ese blanco (3:5 en vez de 9:16), la frase de "sobre
-     pedido" va abajo a la derecha, debajo del sofá, y el carrusel ya no se monta
-     sobre el hero (eso era para la franja de datos, que se quitó). Va DESPUÉS del
-     bloque de celular para ganarle en la cascada. */
-  @media (max-width: 600px) {
-    .hero {
-      aspect-ratio: 3 / 5;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .hero-bg img { object-position: center top; }
-
-    .hero-bg::after { display: none; }
-
-    .hero-inner {
-      flex: 1;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 22px;
-    }
-
-    .hero-head { flex: 1; }
-
-    .hero-desc {
-      display: block;
-      order: 3;
-      margin-top: auto;
-      max-width: 290px;
-      font-size: 15px;
-      line-height: 1.45;
-      opacity: 0.8;
-      text-wrap: balance; /* líneas parejas, sin una palabra sola al final */
-    }
-
-    .hero-desc-intro { display: none; }
-
-    .quequieres { margin-top: 0; }
-  }
-
-  /* ---------- TABLET VERTICAL (iPad parado: 601–900 px) ----------
-     Parte del diseño de celular (menú hamburguesa, foto vertical del hero) pero
-     recupera las columnas de computador, que en celular se apilan y en un iPad
-     dejan fotos gigantes y mucho espacio vacío. Va DESPUÉS del bloque de celular
-     para ganarle en la cascada. */
-  @media (min-width: 601px) and (max-width: 900px) {
-    .wrap { padding-left: 40px; padding-right: 40px; }
-
-    .hero { aspect-ratio: 4 / 5; }
-
-    .hero-tagline { font-size: 22px; }
-
-    .hero-desc {
-      display: block;
-      max-width: 420px;
-      font-size: 15px;
-    }
-
-    .quequieres-head,
-    .quequieres-scroll-outer { padding: 0 40px; }
-
-    .quequieres-item { width: 230px; }
-
-    .quequieres-item-label { font-size: 13px; }
-
-    .nosotros-bento { gap: 16px; }
-    .bento-text { padding: 34px; }
-    .bento-photo { aspect-ratio: 4 / 5; }
-    .bento-lijado { aspect-ratio: 16 / 9; }
-    .bento-photo figcaption { padding: 56px 20px 18px; font-size: 14px; }
-    .bento-photo figcaption strong { font-size: 16px; }
-    .bento-stat { padding: 28px; }
-    .bento-stat-number { font-size: 3.4rem; }
-    .bento-stat-light { flex-direction: row; align-items: center; gap: 28px; padding: 28px; }
-    .bento-stat-light .bento-stat-number { font-size: 3.4rem; }
-
-    .material-feature {
-      flex-direction: row;
-      align-items: center;
-      gap: 32px;
-      padding: 32px;
-    }
-
-    .material-feature-media {
-      flex: 0 0 44%;
-      width: auto;
-    }
-
-    .material-foam { padding: 32px; }
-
-    .nosotros-video-feature { height: 70vw; }
-
-    .nosotros-video-feature-text {
-      font-size: 1.8rem;
-      padding: 0 56px;
-    }
-
-    .contacto-card { padding: 40px; }
-
-    .contacto-grid {
-      flex-direction: row;
-      gap: 40px;
-    }
-
-    .contacto-buttons,
-    .contacto-info { flex: 1 1 0; }
-
-    .footer-top {
-      grid-template-columns: 1fr 1fr;
-      gap: 40px 48px;
-    }
-
-    .footer-brand { grid-column: 1 / -1; }
-  }
-
-  /* ---------- TABLET HORIZONTAL / LAPTOP PEQUEÑO (901–1279 px) ----------
-     El hero de computador ya se acomoda solo (texto en la mitad derecha); aquí
-     solo se achica un poco la letra. */
-  @media (min-width: 901px) and (max-width: 1279px) {
-    .wrap { padding-left: 40px; padding-right: 40px; }
-
-    .hero-tagline { font-size: 21px; }
-
-    .hero-desc {
-      max-width: 400px;
-      font-size: 15px;
-    }
-
-    .material-feature-media { flex-basis: 40%; }
-
-    .contacto-grid { gap: 40px; }
-  }
-
-  /* Marca sutil: la "A" del logo encima de cada foto de producto. Es una capa
-     visual (sale en pantallazos) y NO modifica los archivos de las fotos. */
-  .quequieres-item::after {
+  .otros-text p { font-size: 18px; line-height: 1.45; font-weight: 500; max-width: 280px; }
+  .otros .pieza-media { height: auto; aspect-ratio: 4 / 5; }
+
+  /* Marca sutil: la "A" del logo encima de cada foto de producto (igual que en el
+     resto del sitio). Es una capa visual y NO modifica los archivos. */
+  .pieza-media::after {
     content: "";
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 16%;
+    width: 12%;
     aspect-ratio: 340 / 440;
     transform: translate(-50%, -50%);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340.36 440.13'%3E%3Cpath fill='%231a1a1a' fill-opacity='.14' d='M340.36,440.13h0s-93.46,0-93.46,0h0c-.83-50.35-41.89-90.73-92.24-90.73h-56.31l-1.49,90.73H0V0h0c55.52,0,100.52,45.01,100.51,100.52v75.5s29.48,10.76,29.48,10.76c58.68,21.41,111.61,57.1,150.95,105.62,22.8,28.12,39.91,57.88,49.43,90.9,5.9,20.47,9.99,40.51,9.99,56.83ZM100.52,184.7v88.69h63.7c8.02,0,11.27-10.33,4.69-14.92l-68.39-73.77Z'/%3E%3C/svg%3E") center / contain no-repeat;
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340.36 440.13'%3E%3Cpath fill='%231a1a1a' fill-opacity='.12' d='M340.36,440.13h0s-93.46,0-93.46,0h0c-.83-50.35-41.89-90.73-92.24-90.73h-56.31l-1.49,90.73H0V0h0c55.52,0,100.52,45.01,100.51,100.52v75.5s29.48,10.76,29.48,10.76c58.68,21.41,111.61,57.1,150.95,105.62,22.8,28.12,39.91,57.88,49.43,90.9,5.9,20.47,9.99,40.51,9.99,56.83ZM100.52,184.7v88.69h63.7c8.02,0,11.27-10.33,4.69-14.92l-68.39-73.77Z'/%3E%3C/svg%3E") center / contain no-repeat;
     pointer-events: none;
   }
+  .pieza-wide .pieza-media::after { width: 6%; }
 
-  /* Fotos de producto: se desactiva arrastrarlas y el "mantener presionado → guardar" de iPhone. */
-  img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
+  /* ---------- NOSOTROS ---------- */
+  .nosotros { padding-top: 130px; }
+  .nos-text { padding-right: 8px; }
+
+  .nos-grid { align-items: start; }
+
+  .nos-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .nos-text strong { font-weight: 700; }
+
+  .nos-fig { margin: 0; }
+  .nos-fig img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .nos-fig figcaption {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .nos-fig figcaption strong { display: block; font-weight: 600; }
+
+  /* Cifras: cuadrícula con líneas finas, número grande abajo a la derecha */
+  .cifras {
+    margin-top: 90px;
+    gap: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .cifra {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 230px;
+    padding: 20px 22px 22px;
+    border-left: 1px solid var(--line);
+  }
+  .cifra:first-child { border-left: 0; padding-left: 0; }
+  .cifra p { font-size: 14px; line-height: 1.45; max-width: 190px; }
+  .cifra strong {
+    align-self: flex-end;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: var(--terra);
+  }
+
+  .cifra-dark {
+    background: var(--cocoa);
+    color: var(--beige-light);
+    border-left: 0;
+    transition: background 0.25s ease;
+  }
+  .cifra-dark:hover { background: var(--terra); }
+  .cifra-dark p { font-size: 16px; font-weight: 500; max-width: 240px; }
+  .cifra-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .cifra-link svg { width: 14px; height: 14px; }
+
+  /* Detalles: frases a los lados de un sofá, con una línea que llega a la foto */
+  .detalles { margin-top: 110px; }
+
+  .detalles-title {
+    text-align: center;
+    font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--terra);
+    margin-bottom: 44px;
+  }
+
+  .detalles-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .detalles-col { list-style: none; display: flex; flex-direction: column; gap: 56px; position: relative; z-index: 1; }
+
+  .detalles-col li {
+    position: relative;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .detalles-col strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
+
+  /* La línea entra un poco en la foto y termina en un punto */
+  .detalles-izq li { margin-right: -70px; padding-right: 90px; }
+  .detalles-der li { margin-left: -70px; padding-left: 90px; text-align: right; }
+
+  .detalles-col li::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .detalles-izq li::after { right: -4px; }
+  .detalles-der li::after { left: -4px; }
+
+  .detalles-foto { margin: 0; aspect-ratio: 1 / 1; overflow: hidden; background: var(--photo-bg); }
+  .detalles-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .detalles-foto { position: relative; }
+  .det-pop, .det-barras, .det-ver { display: none; }
+
+  /* Entrega */
+  .entrega { margin-top: 90px; align-items: end; }
+
+  .entrega-text p { font-size: 18px; line-height: 1.45; max-width: 280px; }
+  .entrega-text strong { display: block; font-weight: 800; margin-bottom: 6px; }
+
+  .entrega-media {
+    grid-column: 2 / 5;
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+    background: #d9d2c4;
+  }
+
+  .entrega-media video { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- CONTACTO ---------- */
+  .contacto {
+    margin-top: 130px;
+    padding: 90px 0 100px;
+    background: linear-gradient(135deg, var(--terra) 0%, #5c2b1d 100%);
+    color: var(--beige-light);
+  }
+
+  .contacto .seccion-title { color: var(--beige-light); margin-bottom: 0; }
+
+  .contacto-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 48px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .contacto-head p { font-size: 18px; line-height: 1.45; font-weight: 500; max-width: 400px; }
+
+  .contacto-grid > div { padding-top: 20px; border-top: 1px solid rgba(253, 248, 236, 0.55); }
+
+  .contacto h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .contacto h3:not(:first-child) { margin-top: 22px; }
+
+  .contacto p,
+  .contacto a { font-size: 15px; line-height: 1.6; }
+
+  .contacto-grid a { text-decoration: underline; text-decoration-color: rgba(253, 248, 236, 0.4); text-underline-offset: 3px; }
+  .contacto-grid a:hover { text-decoration-color: var(--beige-light); }
+
+  .contacto-redes { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* El pie café va pegado al bloque de contacto */
+  .contacto + .pie, main + .pie { margin-top: 0; }
+
+
+  /* ---------- TABLET (≤ 1100 px) ---------- */
+  @media (max-width: 1100px) {
+    .wrap { padding-left: 32px; padding-right: 32px; }
+    .nav-links { gap: 32px; }
+    .nav-right { gap: 22px; }
+  }
+
+  /* ---------- CELULAR (≤ 760 px) ---------- */
+  @media (max-width: 760px) {
+    :root { --gap: 12px; --nav-h: 54px; }
+
+    .wrap { padding-left: 20px; padding-right: 20px; }
+
+    .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .menu-toggle { display: block; padding: 8px 0; }
+
+    .nav-links,
+    .nav-wa { display: none; }
+
+    .nav-right { gap: 20px; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: absolute;
+      top: 100%;
+      left: -20px;
+      right: -20px;
+      padding: 22px 20px 26px;
+      background: var(--beige-light);
+      border-bottom: 1px solid var(--ink);
+    }
+    .nav-links.open a { font-size: 15px; }
+
+    .nav-search { border-bottom: 0; }
+    .nav-search input { display: none; }
+    .nav-search svg { width: 18px; height: 18px; }
+    .nav-search.is-open input {
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: -20px;
+      right: -20px;
+      width: auto;
+      padding: 14px 20px;
+      background: var(--beige-light);
+      border-bottom: 1px solid var(--ink);
+      font-size: 16px; /* 16 px: así el iPhone no hace zoom al escribir */
+    }
+
+    .page-head { padding-top: 26px; }
+    .crumbs { margin-bottom: 16px; }
+    .page-intro { margin-top: 18px; row-gap: 10px; }
+    .page-note,
+    .page-count { grid-column: 1 / -1; text-align: left; }
+
+    .page-cta { margin-top: 80px; padding: 52px 0 60px; }
+    .page-cta-grid { row-gap: 18px; }
+    .page-cta-text,
+    .page-cta .arrow-link { grid-column: 1 / -1; justify-self: start; text-align: left; }
+
+    .pie { margin-top: 80px; padding: 48px 0 96px; }
+    .pie-brand { grid-column: 1 / -1; }
+    .pie-top { grid-auto-flow: dense; }
+    .pie-col:nth-child(3) { grid-column: 1 / -1; }
+    .pie-top { padding-bottom: 40px; row-gap: 28px; }
+    .pie-inner { flex-direction: column; align-items: flex-start; }
+
+    .whatsapp-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+  }
+
+  @media (max-width: 1100px) {
+    .top-hero-text { right: 28px; bottom: 28px; max-width: 320px; }
+    .top-hero-text p { font-size: 16px; }
+    .detalles-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 340px) minmax(0, 1fr); }
+    .detalles-izq li { margin-right: -50px; padding-right: 64px; }
+    .detalles-der li { margin-left: -50px; padding-left: 64px; }
+    .cifra { padding-left: 16px; padding-right: 16px; }
+    .top-facts br { display: none; }
+  }
+
+  @media (max-width: 760px) {
+    .top { padding-top: 26px; }
+
+    .top-brand { flex-direction: column; gap: 12px; }
+    .top-logo { flex: none; width: 100%; }
+    .top-side { align-self: flex-end; font-size: 17px; }
+
+    .top-facts {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .top-facts br { display: none; }
+
+    .top-hero { margin-top: 26px; aspect-ratio: auto; overflow: visible; background: none; }
+    .top-hero img { aspect-ratio: 4 / 3; height: auto; }
+    .top-hero::after { display: none; }
+    .top-hero-text { position: static; align-items: flex-start; text-align: left; max-width: none; margin-top: 18px; color: var(--ink); gap: 18px; }
+    .top-hero-text p { font-size: 16px; text-shadow: none; }
+    .hero-btn { background: var(--cocoa); color: var(--beige-light); }
+
+    .coleccion { padding-top: 72px; }
+    .seccion-title { margin-bottom: 26px; }
+
+    .coleccion-grid > * { grid-column: auto; }
+    .coleccion-grid .pieza-wide { grid-column: span 2; }
+    .coleccion-grid { row-gap: 24px; }
+    .pieza-media { height: calc((100cqw - var(--gap)) / 2); }
+
+    .pieza-info { font-size: 11px; flex-direction: column; gap: 2px; }
+    .pieza-name small { font-size: 11px; }
+
+    .otros { padding-top: 72px; }
+    .otros-grid > * { grid-column: auto; }
+    .otros-text { grid-column: 1 / -1; margin-bottom: 8px; }
+    .otros-text p { max-width: none; font-size: 16px; }
+
+    .nosotros { padding-top: 84px; }
+    .nos-grid > * { grid-column: auto; }
+    .nos-text { grid-column: 1 / -1; }
+    .nos-fig.c4 { grid-column: 1 / -1; }
+    .nos-fig.c4 img { aspect-ratio: 4 / 3; }
+
+    .cifras { margin-top: 56px; }
+    .cifra { min-height: 160px; padding: 16px 14px; gap: 24px; }
+    .cifra:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .cifra:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .cifra-dark { padding-left: 14px; border-top: 0; }
+    .cifra p { font-size: 12px; }
+    .cifra strong { font-size: 2.6rem; }
+    .cifra-dark p { font-size: 13px; }
+
+    .detalles { margin-top: 72px; }
+    .detalles-title { margin-bottom: 22px; text-align: left; }
+    /* En celular: la foto entera y los 6 detalles de a uno, sobre la pared vacía de arriba */
+    .detalles-grid { grid-template-columns: 1fr; }
+    .detalles-col { display: none; }
+    .detalles-foto { touch-action: pan-y; }
+    .det-pop {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      position: absolute;
+      top: 16px;
+      left: 12px;
+      right: 12px;
+    }
+    .det-texto { flex: 1; min-height: 84px; font-size: 13px; line-height: 1.45; color: var(--ink); transition: opacity 0.25s ease; }
+    .det-texto.is-cambiando { opacity: 0; }
+    .det-texto strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .det-nav {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .det-nav svg { width: 16px; height: 16px; }
+    .det-barras { display: flex; gap: 6px; position: absolute; left: 16px; bottom: 22px; }
+    .det-barras i { width: 16px; height: 2px; background: rgba(36, 26, 18, 0.25); transition: background 0.25s ease; }
+    .det-barras i.is-activa { background: var(--ink); }
+    .det-ver {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--cocoa);
+      color: var(--beige-light);
+    }
+    .det-ver svg { width: 17px; height: 17px; }
+
+    .entrega { margin-top: 60px; grid-template-columns: 1fr; }
+    .entrega { gap: 18px; }
+    .entrega-media { grid-column: auto; grid-row: 1; aspect-ratio: 4 / 3; }
+    .entrega-text p { max-width: none; font-size: 16px; }
+
+    .contacto { margin-top: 84px; padding: 60px 0 70px; }
+    .contacto-head { margin-bottom: 34px; }
+    .contacto-head p { font-size: 16px; }
+    .contacto-grid { grid-template-columns: 1fr; gap: 26px; }
+  }
 </style>
 </head>
 <body>
@@ -1649,40 +901,42 @@
     <span class="page-loader-dots"><span></span><span></span><span></span></span>
   </div>
 
+  <!-- Logo completo: se usa en el menú, el pie de página y (en el inicio) la portada -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wordmark" viewBox="0 0 525.0433959960938 87.83148193359375">
+      <path fill="currentColor" d="M141.35,41.95v44.21h-16.64v-40.05c0-5.72-4.45-10.58-10.16-10.8-7.94-.31-13.73,4.96-13.73,14.13v36.72h-16.64V22.93h15.92v9.27h.24c4.04-7.72,11.05-10.93,19.01-10.93,13.43,0,21.99,8.79,21.99,20.68Z"/>
+      <path fill="currentColor" d="M216.09,42.19h-16.28c-.95-6.3-4.64-8.32-11.29-8.32-6.3,0-10.1,1.54-10.1,6.18,0,4.28,8.08,5.7,16.04,7.25,18.03,3.4,23.37,9.56,23.53,18.27.2,11.16-8.57,20.41-19.66,21.74-23.57,2.82-38.45-6.01-38.45-21.34h17.11c0,5.11,3.09,9.27,13.67,9.27,6.66,0,10.7-2.73,10.7-6.54,0-4.16-5.59-5.58-17.11-7.72-14.74-2.61-22.1-8.2-22.1-18.54,0-12.48,9.27-21.15,25.55-21.15,19.01,0,27.69,8.08,28.4,20.92Z"/>
+      <path fill="currentColor" d="M254.11,22.93v39.57c0,6.22,5.04,11.46,11.25,11.28,7.26-.21,12.4-5.63,12.4-14.02V22.93h16.64v63.22h-15.92v-8.91h-.24c-3.92,6.77-10.34,10.58-19.25,10.58-13.67,0-21.51-8.56-21.51-22.82V22.93h16.64Z"/>
+      <path fill="currentColor" d="M334.32.83v85.33h-16.64V.83h16.64Z"/>
+      <path fill="currentColor" d="M408.71,74.39c0,6.18,1.31,8.32,3.68,9.27v2.49h-17.94c-.83-2.49-1.43-4.75-1.54-7.49-6.06,6.54-12.36,9.15-20.44,9.15-11.53,0-19.25-7.13-19.25-18.42,0-8.2,2.97-17.94,19.85-20.44l11.88-1.78c6.18-.95,7.49-2.14,7.49-5.35,0-4.4-2.73-7.25-10.93-7.25-6.18,0-9.63,2.73-10.22,8.8h-16.04c1.31-13.31,7.61-22.1,27.81-22.1,16.28,0,25.67,6.89,25.67,17.83v35.3ZM392.43,63.22v-7.84c-2.85,1.78-5.47,2.61-11.88,3.57-6.65.95-10.69,3.33-10.7,9.38,0,4.11,3.2,7.5,7.31,7.61,7.5.19,15.27-4.84,15.27-12.71Z"/>
+      <path fill="currentColor" d="M447.92,0v15.45h-16.64V0h16.64ZM447.92,22.93v63.22h-16.64V22.93h16.64Z"/>
+      <path fill="currentColor" d="M523.14,42.19h-16.28c-.95-6.3-4.64-8.32-11.29-8.32-6.3,0-10.1,1.54-10.1,6.18,0,4.28,8.08,5.7,16.04,7.25,18.03,3.4,23.37,9.56,23.53,18.27.2,11.16-8.57,20.41-19.66,21.74-23.57,2.82-38.45-6.01-38.45-21.34h17.11c0,5.11,3.09,9.27,13.67,9.27,6.65,0,10.7-2.73,10.7-6.54,0-4.16-5.58-5.58-17.11-7.72-14.74-2.61-22.1-8.2-22.1-18.54,0-12.48,9.27-21.15,25.55-21.15,19.01,0,27.69,8.08,28.4,20.92Z"/>
+      <path fill="currentColor" d="M65.98,86.16h0s-18.12,0-18.12,0h0c-.16-9.76-8.12-17.59-17.88-17.59h-10.92l-.29,17.59H0V.83h0c10.76,0,19.49,8.73,19.49,19.49v14.64s5.71,2.09,5.71,2.09c11.38,4.15,21.64,11.07,29.26,20.48,4.42,5.45,7.74,11.22,9.58,17.62,1.14,3.97,1.94,7.85,1.94,11.02ZM19.49,36.64v17.19h12.35c1.55,0,2.18-2,.91-2.89l-13.26-14.3Z"/>
+    </symbol>
+  </svg>
+
   <header class="nav">
-    <div class="wrap nav-inner">
-      <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-expanded="false" aria-controls="navLinks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M3 6h18"></path>
-          <path d="M3 12h18"></path>
-          <path d="M3 18h18"></path>
-        </svg>
-      </button>
-
-      <div class="logo">
-        <span class="logo-icon">
-          <svg id="logoIconSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340.36 440.13">
-            <path fill="currentColor" d="M340.36,440.13h0s-93.46,0-93.46,0h0c-.83-50.35-41.89-90.73-92.24-90.73h-56.31l-1.49,90.73H0V0h0c55.52,0,100.52,45.01,100.51,100.52v75.5s29.48,10.76,29.48,10.76c58.68,21.41,111.61,57.1,150.95,105.62,22.8,28.12,39.91,57.88,49.43,90.9,5.9,20.47,9.99,40.51,9.99,56.83ZM100.52,184.7v88.69h63.7c8.02,0,11.27-10.33,4.69-14.92l-68.39-73.77Z"/>
-          </svg>
-        </span>
+    <div class="wrap">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html" aria-label="Ansulais, ir al inicio">
+          <svg viewBox="0 0 525.0433959960938 87.83148193359375" aria-hidden="true"><use href="#wordmark"/></svg>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Principal">
+          <a href="catalogo.html">Catálogo</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="nav-right">
+          <form class="nav-search" id="navSearchForm" role="search" action="search.html">
+            <input type="text" name="q" id="navSearchInput" placeholder="Buscar" aria-label="Buscar en el catálogo" autocomplete="off">
+            <button type="button" id="navSearchToggle" aria-label="Buscar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+          </form>
+          <a class="nav-wa" href="https://wa.me/message/ISVNRLUQCE27G1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menú</button>
+        </div>
       </div>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#inicio" class="is-featured nav-home-only">Inicio</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="catalogo.html">Catálogo</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <form class="nav-search" id="navSearchForm" role="search" action="search.html">
-        <input type="text" name="q" id="navSearchInput" placeholder="Buscar..." aria-label="Buscar productos">
-        <button type="button" id="navSearchToggle" aria-label="Buscar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-        </button>
-      </form>
     </div>
   </header>
 
@@ -1693,281 +947,282 @@
     </svg>
   </a>
 
-  <section class="hero" id="inicio" tabindex="-1">
-    <div class="hero-bg">
-      <picture>
-        <source media="(max-width: 900px)" srcset="assets/sofa123_9-16.webp">
-        <img src="assets/sofa123.webp" alt="" width="1376" height="768" loading="eager" fetchpriority="high">
-      </picture>
-    </div>
+  <main id="inicio">
 
-    <div class="wrap hero-inner">
-
-      <div class="hero-head">
-        <h1 class="hero-logo" aria-label="Ansulais, comodidad para tu hogar">
-          <svg id="logoCompletoSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525.0433959960938 87.83148193359375" width="525" height="88" aria-hidden="true">
-            <path fill="currentColor" d="M141.35,41.95v44.21h-16.64v-40.05c0-5.72-4.45-10.58-10.16-10.8-7.94-.31-13.73,4.96-13.73,14.13v36.72h-16.64V22.93h15.92v9.27h.24c4.04-7.72,11.05-10.93,19.01-10.93,13.43,0,21.99,8.79,21.99,20.68Z"/>
-            <path fill="currentColor" d="M216.09,42.19h-16.28c-.95-6.3-4.64-8.32-11.29-8.32-6.3,0-10.1,1.54-10.1,6.18,0,4.28,8.08,5.7,16.04,7.25,18.03,3.4,23.37,9.56,23.53,18.27.2,11.16-8.57,20.41-19.66,21.74-23.57,2.82-38.45-6.01-38.45-21.34h17.11c0,5.11,3.09,9.27,13.67,9.27,6.66,0,10.7-2.73,10.7-6.54,0-4.16-5.59-5.58-17.11-7.72-14.74-2.61-22.1-8.2-22.1-18.54,0-12.48,9.27-21.15,25.55-21.15,19.01,0,27.69,8.08,28.4,20.92Z"/>
-            <path fill="currentColor" d="M254.11,22.93v39.57c0,6.22,5.04,11.46,11.25,11.28,7.26-.21,12.4-5.63,12.4-14.02V22.93h16.64v63.22h-15.92v-8.91h-.24c-3.92,6.77-10.34,10.58-19.25,10.58-13.67,0-21.51-8.56-21.51-22.82V22.93h16.64Z"/>
-            <path fill="currentColor" d="M334.32.83v85.33h-16.64V.83h16.64Z"/>
-            <path fill="currentColor" d="M408.71,74.39c0,6.18,1.31,8.32,3.68,9.27v2.49h-17.94c-.83-2.49-1.43-4.75-1.54-7.49-6.06,6.54-12.36,9.15-20.44,9.15-11.53,0-19.25-7.13-19.25-18.42,0-8.2,2.97-17.94,19.85-20.44l11.88-1.78c6.18-.95,7.49-2.14,7.49-5.35,0-4.4-2.73-7.25-10.93-7.25-6.18,0-9.63,2.73-10.22,8.8h-16.04c1.31-13.31,7.61-22.1,27.81-22.1,16.28,0,25.67,6.89,25.67,17.83v35.3ZM392.43,63.22v-7.84c-2.85,1.78-5.47,2.61-11.88,3.57-6.65.95-10.69,3.33-10.7,9.38,0,4.11,3.2,7.5,7.31,7.61,7.5.19,15.27-4.84,15.27-12.71Z"/>
-            <path fill="currentColor" d="M447.92,0v15.45h-16.64V0h16.64ZM447.92,22.93v63.22h-16.64V22.93h16.64Z"/>
-            <path fill="currentColor" d="M523.14,42.19h-16.28c-.95-6.3-4.64-8.32-11.29-8.32-6.3,0-10.1,1.54-10.1,6.18,0,4.28,8.08,5.7,16.04,7.25,18.03,3.4,23.37,9.56,23.53,18.27.2,11.16-8.57,20.41-19.66,21.74-23.57,2.82-38.45-6.01-38.45-21.34h17.11c0,5.11,3.09,9.27,13.67,9.27,6.65,0,10.7-2.73,10.7-6.54,0-4.16-5.58-5.58-17.11-7.72-14.74-2.61-22.1-8.2-22.1-18.54,0-12.48,9.27-21.15,25.55-21.15,19.01,0,27.69,8.08,28.4,20.92Z"/>
-            <path fill="currentColor" d="M65.98,86.16h0s-18.12,0-18.12,0h0c-.16-9.76-8.12-17.59-17.88-17.59h-10.92l-.29,17.59H0V.83h0c10.76,0,19.49,8.73,19.49,19.49v14.64s5.71,2.09,5.71,2.09c11.38,4.15,21.64,11.07,29.26,20.48,4.42,5.45,7.74,11.22,9.58,17.62,1.14,3.97,1.94,7.85,1.94,11.02ZM19.49,36.64v17.19h12.35c1.55,0,2.18-2,.91-2.89l-13.26-14.3Z"/>
-          </svg>
+    <!-- PORTADA -->
+    <section class="wrap top">
+      <div class="top-brand">
+        <h1 class="top-logo" aria-label="Ansulais, muebles en Bogotá">
+          <svg viewBox="0 0 525.0433959960938 87.83148193359375" aria-hidden="true"><use href="#wordmark"/></svg>
         </h1>
-        <p class="hero-tagline">Comodidad para tu hogar</p>
+        <p class="top-side">Muebles<br>en Bogotá</p>
+      </div>
 
-        <p class="hero-desc">
-          <span class="hero-desc-intro">Muebles tapizados y de madera hechos para acompañar tu día a día.</span>
-          Los fabricamos sobre pedido, con la medida, la tela y el acabado
-          que escojas.
-        </p>
+      <div class="grid4 top-facts">
+        <p>Transporte gratis en Bogotá <br>en compras desde $2.600.000</p>
+        <p>Madera flor morado <br>y espuma certificada</p>
+        <p>Almacén en la Crr 51 # 76-32, <br>abierto todos los días</p>
+      </div>
 
-        <a class="hero-cta" href="catalogo.html">
-          <span>Ver catálogo</span>
-          <span class="hero-cta-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17 17 7"></path>
-              <path d="M9 7h8v8"></path>
-            </svg>
+      <div class="top-hero">
+        <img src="assets/hero-arcos.webp" alt="Sala con sofá modular gris, mesa de centro en madera y paredes con arcos" width="1345" height="1000" fetchpriority="high">
+        <div class="top-hero-text">
+          <p>Hacemos salas, comedores y alcobas sobre pedido, con la medida, la tela y el acabado que escojas.</p>
+          <a class="hero-btn" href="catalogo.html">Ver catálogo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALAS -->
+    <section class="wrap coleccion">
+      <h2 class="seccion-title">Salas y sofás</h2>
+      <div class="grid4 coleccion-grid">
+        <a class="pieza c1" href="catalogo-salas.html?pieza=SAL-40">
+          <span class="pieza-media"><img src="assets/catalogo/salas/sofacama_brazosredondos/sofa_frente-sm.webp" srcset="assets/catalogo/salas/sofacama_brazosredondos/sofa_frente-sm.webp 600w, assets/catalogo/salas/sofacama_brazosredondos/sofa_frente.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Sofá Cama Laurel" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Sofá Cama Laurel<small>Sofá cama</small></span><span class="pieza-code">SAL-40</span></span>
+        </a>
+        <a class="pieza c3" href="catalogo-salas.html?pieza=SAL-15">
+          <span class="pieza-media"><img src="assets/catalogo/salas/sofa_patas_metal/sofa_frente-sm.webp" srcset="assets/catalogo/salas/sofa_patas_metal/sofa_frente-sm.webp 600w, assets/catalogo/salas/sofa_patas_metal/sofa_frente.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Sofá Andino" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Sofá Andino<small>Sofá</small></span><span class="pieza-code">SAL-15</span></span>
+        </a>
+        <a class="pieza c4" href="catalogo-salas.html?pieza=SAL-19">
+          <span class="pieza-media"><img src="assets/catalogo/salas/sofa_trespuestos_botones/sofa_de_frente-sm.webp" srcset="assets/catalogo/salas/sofa_trespuestos_botones/sofa_de_frente-sm.webp 600w, assets/catalogo/salas/sofa_trespuestos_botones/sofa_de_frente.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Sofá Trío" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Sofá Trío<small>Sofá</small></span><span class="pieza-code">SAL-19</span></span>
+        </a>
+        <a class="pieza pieza-wide c23" href="catalogo-salas.html?pieza=SAL-27">
+          <span class="pieza-media"><img src="assets/catalogo/salas/salaL_redonda/sala_frente.webp" alt="Sala en L Delta" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Sala en L Delta<small>Sala en L</small></span><span class="pieza-code">SAL-27</span></span>
+        </a>
+        <a class="pieza c4" href="catalogo-salas.html?pieza=SAL-11">
+          <span class="pieza-media"><img src="assets/catalogo/salas/sofa_curvas/sofa_frente-sm.webp" srcset="assets/catalogo/salas/sofa_curvas/sofa_frente-sm.webp 600w, assets/catalogo/salas/sofa_curvas/sofa_frente.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Sofá Cala" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Sofá Cala<small>Sofá</small></span><span class="pieza-code">SAL-11</span></span>
+        </a>
+      </div>
+      <div class="coleccion-more">
+        <a class="arrow-link" href="catalogo-salas.html">Ver las 40 salas
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 6l12 12M18 8v10H8"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- COMEDORES -->
+    <section class="wrap coleccion">
+      <h2 class="seccion-title">Comedores</h2>
+      <div class="grid4 coleccion-grid">
+        <a class="pieza c1" href="catalogo-comedores.html?pieza=COM-22">
+          <span class="pieza-media"><img src="assets/catalogo/comedores/comedortaparedonda_baseapalillada/comedor1-sm.webp" srcset="assets/catalogo/comedores/comedortaparedonda_baseapalillada/comedor1-sm.webp 600w, assets/catalogo/comedores/comedortaparedonda_baseapalillada/comedor1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Comedor Nube" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Comedor Nube<small>Mesa redonda</small></span><span class="pieza-code">COM-22</span></span>
+        </a>
+        <a class="pieza c2" href="catalogo-comedores.html?pieza=COM-12">
+          <span class="pieza-media"><img src="assets/catalogo/comedores/comedor6puestos_tapamadera/comedor1-sm.webp" srcset="assets/catalogo/comedores/comedor6puestos_tapamadera/comedor1-sm.webp 600w, assets/catalogo/comedores/comedor6puestos_tapamadera/comedor1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Comedor Meseta" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Comedor Meseta<small>6 puestos</small></span><span class="pieza-code">COM-12</span></span>
+        </a>
+        <a class="pieza c4" href="catalogo-comedores.html?pieza=COM-21">
+          <span class="pieza-media"><img src="assets/catalogo/comedores/comedorredondo_basecono/comedor1-sm.webp" srcset="assets/catalogo/comedores/comedorredondo_basecono/comedor1-sm.webp 600w, assets/catalogo/comedores/comedorredondo_basecono/comedor1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Comedor Escandia" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Comedor Escandia<small>Mesa redonda</small></span><span class="pieza-code">COM-21</span></span>
+        </a>
+        <a class="pieza c1" href="catalogo-comedores.html?pieza=COM-18">
+          <span class="pieza-media"><img src="assets/catalogo/comedores/comedorexpandible_baseV/comedor1-sm.webp" srcset="assets/catalogo/comedores/comedorexpandible_baseV/comedor1-sm.webp 600w, assets/catalogo/comedores/comedorexpandible_baseV/comedor1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Comedor Equinoccio" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Comedor Equinoccio<small>Expandible</small></span><span class="pieza-code">COM-18</span></span>
+        </a>
+        <a class="pieza pieza-wide c23" href="catalogo-comedores.html?pieza=COM-11">
+          <span class="pieza-media"><img src="assets/catalogo/comedores/comedor6puestos_tapablanca/comedor1.webp" alt="Comedor Sabana" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Comedor Sabana<small>Con banca</small></span><span class="pieza-code">COM-11</span></span>
+        </a>
+      </div>
+      <div class="coleccion-more">
+        <a class="arrow-link" href="catalogo-comedores.html">Ver los 25 comedores
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 6l12 12M18 8v10H8"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ALCOBAS -->
+    <section class="wrap coleccion">
+      <h2 class="seccion-title">Alcobas</h2>
+      <div class="grid4 coleccion-grid">
+        <a class="pieza pieza-wide c12" href="catalogo-alcobas.html?pieza=ALC-05">
+          <span class="pieza-media"><img src="assets/catalogo/alcobas/tableroextendidoduotonoluces/cama1.webp" alt="Alcoba Faro" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Alcoba Faro<small>Cabecero extendido</small></span><span class="pieza-code">ALC-05</span></span>
+        </a>
+        <a class="pieza c4" href="catalogo-alcobas.html?pieza=ALC-20">
+          <span class="pieza-media"><img src="assets/catalogo/alcobas/espaldartapizadolineas/cama1-sm.webp" srcset="assets/catalogo/alcobas/espaldartapizadolineas/cama1-sm.webp 600w, assets/catalogo/alcobas/espaldartapizadolineas/cama1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Alcoba Canela" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Alcoba Canela<small>Alcoba</small></span><span class="pieza-code">ALC-20</span></span>
+        </a>
+        <a class="pieza c2" href="catalogo-alcobas.html?pieza=ALC-10">
+          <span class="pieza-media"><img src="assets/catalogo/alcobas/camanido_espaldarcapitoneado/cama1-sm.webp" srcset="assets/catalogo/alcobas/camanido_espaldarcapitoneado/cama1-sm.webp 600w, assets/catalogo/alcobas/camanido_espaldarcapitoneado/cama1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Cama Nido Plaza" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Cama Nido Plaza<small>Cama nido</small></span><span class="pieza-code">ALC-10</span></span>
+        </a>
+        <a class="pieza c3" href="catalogo-alcobas.html?pieza=ALC-03">
+          <span class="pieza-media"><img src="assets/catalogo/alcobas/camatableroextendido_mesasflotantesuncajon/cama1-sm.webp" srcset="assets/catalogo/alcobas/camatableroextendido_mesasflotantesuncajon/cama1-sm.webp 600w, assets/catalogo/alcobas/camatableroextendido_mesasflotantesuncajon/cama1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Alcoba Ocaso" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Alcoba Ocaso<small>Cabecero extendido</small></span><span class="pieza-code">ALC-03</span></span>
+        </a>
+        <a class="pieza c4" href="catalogo-alcobas.html?pieza=ALC-23">
+          <span class="pieza-media"><img src="assets/catalogo/alcobas/camacuna/cama1-sm.webp" srcset="assets/catalogo/alcobas/camacuna/cama1-sm.webp 600w, assets/catalogo/alcobas/camacuna/cama1.webp 1024w" sizes="(max-width: 760px) 50vw, 25vw" alt="Cama Cuna Nogal" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Cama Cuna Nogal<small>Cama cuna</small></span><span class="pieza-code">ALC-23</span></span>
+        </a>
+      </div>
+      <div class="coleccion-more">
+        <a class="arrow-link" href="catalogo-alcobas.html">Ver las 25 alcobas
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 6l12 12M18 8v10H8"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- OTROS MUEBLES -->
+    <section class="wrap otros">
+      <div class="grid4 otros-grid coleccion-grid">
+        <div class="otros-text c1">
+          <p>También hacemos muebles de TV, mesas de noche y mesas de centro.</p>
+          <a class="arrow-link" href="catalogo-otros.html">Ver otros
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 6l12 12M18 8v10H8"/></svg>
+          </a>
+        </div>
+        <a class="pieza c2" href="catalogo-muebles-tv.html">
+          <span class="pieza-media"><img src="assets/qh_muebles_tv.webp" alt="Mueble de TV" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Muebles de TV</span><span class="pieza-code">7 modelos</span></span>
+        </a>
+        <a class="pieza c3" href="catalogo-mesas-noche.html">
+          <span class="pieza-media"><img src="assets/qh_otros.webp" alt="Mesa de noche" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Mesas de noche</span><span class="pieza-code">17 modelos</span></span>
+        </a>
+        <a class="pieza c4" href="catalogo-mesas-centro.html">
+          <span class="pieza-media"><img src="assets/qh_mesas_centro.webp" alt="Mesa de centro" loading="lazy" decoding="async"></span>
+          <span class="pieza-info"><span class="pieza-name">Mesas de centro</span><span class="pieza-code">11 modelos</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="wrap nosotros" id="nosotros">
+      <h2 class="seccion-title">Tradición familiar,<br>hecha a mano</h2>
+      <div class="grid4 nos-grid">
+        <div class="nos-text c1">
+          <p>Ansulais nació del oficio de un ebanista dedicado a la <strong>fabricación de muebles</strong>, que sentó las bases de lo que somos hoy.</p>
+          <p>Somos una <strong>empresa familiar</strong>, fabricantes ante todo. No hacemos muebles en serie: cada uno se fabrica cuando lo pides.</p>
+        </div>
+        <figure class="nos-fig c2">
+          <img src="assets/nosotros_silla.webp" alt="Detalle de una silla en madera con cojines tapizados en tela beige" width="736" height="1104" loading="lazy" decoding="async">
+          <figcaption><strong>Oficio de ebanista</strong>Cada pieza se corta, ensambla y pule a mano</figcaption>
+        </figure>
+        <figure class="nos-fig c3">
+          <img src="assets/nosotros_almacen.webp" alt="Almacén de Ansulais en Bogotá con comedores, alcobas y muebles exhibidos" width="900" height="1200" loading="lazy" decoding="async">
+          <figcaption><strong>Nuestro almacén</strong>Crr 51 # 76-32, Bogotá</figcaption>
+        </figure>
+        <figure class="nos-fig c4">
+          <img src="assets/nosotros_lijado.webp" alt="Manos lijando una pieza de madera" width="1016" height="1040" loading="lazy" decoding="async">
+          <figcaption><strong>Terminado a mano</strong>Lijado y acabado pieza por pieza</figcaption>
+        </figure>
+      </div>
+
+      <!-- Cifras en cuadrícula con líneas; la última celda es el bloque café -->
+      <div class="grid4 cifras">
+        <div class="cifra"><p>Años haciendo muebles en Bogotá</p><strong>+30</strong></div>
+        <div class="cifra"><p>Familias que confiaron en nosotros</p><strong>+1000</strong></div>
+        <div class="cifra"><p>Hecho a mano, sin muebles en serie</p><strong>100 %</strong></div>
+        <a class="cifra cifra-dark" href="catalogo.html">
+          <p>Cada mueble se fabrica cuando lo pides, con tus medidas y tu tela.</p>
+          <span class="cifra-link">Ver catálogo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg>
           </span>
         </a>
       </div>
 
-    </div>
-
-  </section>
-
-  <section class="quequieres">
-    <div class="quequieres-head reveal">
-      <h2 class="quequieres-title">Descubre nuestra colección</h2>
-      <p class="quequieres-sub">Estos son algunos de nuestros modelos. Si te gusta uno, te lo hacemos a tu medida.</p>
-    </div>
-    <div class="quequieres-scroll-outer">
-      <button class="quequieres-arrow quequieres-arrow-prev" type="button" aria-label="Ver anteriores">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <div class="quequieres-scroll" id="quequieresScroll"></div>
-      <button class="quequieres-arrow quequieres-arrow-next" type="button" aria-label="Ver siguientes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
-    <div class="quequieres-more">
-      <a class="hero-cta quequieres-more-btn" href="catalogo.html">
-        <span>Ver todo el catálogo</span>
-        <span class="hero-cta-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 17 17 7"></path>
-            <path d="M9 7h8v8"></path>
-          </svg>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <section class="nosotros" id="nosotros">
-
-    <div class="wrap nosotros-intro">
-      <h2 class="nosotros-intro-title reveal">Tradición familiar,<br> hecha a mano</h2>
-    </div>
-
-    <div class="wrap nosotros-lead reveal">
-      <p>Ansulais nació del oficio de un ebanista dedicado a la <strong>fabricación de muebles</strong>, que sentó las bases de lo que somos hoy.</p>
-    </div>
-
-    <div class="wrap">
-      <div class="nosotros-bento">
-        <div class="bento-tile bento-text reveal">
-          <p>Somos una <strong>empresa familiar</strong>, fabricantes ante todo, y eso significa que cada mueble que sale de nuestras manos lleva más de tres décadas de experiencia y cuidado en cada detalle.</p>
-        </div>
-        <figure class="bento-tile bento-photo bento-taller reveal">
-          <img src="assets/nosotros_silla.webp" alt="Detalle de una silla en madera con cojines tapizados en tela beige" width="736" height="1104" loading="lazy" decoding="async">
-          <figcaption><strong>Oficio de ebanista</strong>Cada pieza se corta, ensambla y pule a mano.</figcaption>
-        </figure>
-        <figure class="bento-tile bento-photo bento-almacen reveal">
-          <img src="assets/nosotros_almacen.webp" alt="Almacén de Ansulais en Bogotá con comedores, alcobas y muebles exhibidos" width="900" height="1200" loading="lazy" decoding="async">
-          <figcaption><strong>Visítanos en Bogotá</strong>Estamos en la Crr 51 # 76-32 y abrimos todos los días.</figcaption>
-        </figure>
-        <div class="bento-tile bento-stat bento-stat-dark bento-stat-30 reveal">
-          <span class="bento-stat-number"><span class="symbol">+</span>30</span>
-          <span class="bento-stat-label">Años de experiencia</span>
-        </div>
-        <div class="bento-tile bento-stat bento-stat-wood bento-stat-1000 reveal">
-          <span class="bento-stat-number"><span class="symbol">+</span>1000</span>
-          <span class="bento-stat-label">Familias que confiaron en nosotros</span>
-        </div>
-        <figure class="bento-tile bento-photo bento-lijado reveal">
-          <img src="assets/nosotros_lijado.webp" alt="Proceso de lijado de una mesa" width="1016" height="1040" loading="lazy" decoding="async">
-          <figcaption><strong>Antes del acabado</strong>Así lijamos una mesa antes de darle el color final.</figcaption>
-        </figure>
-        <div class="bento-tile bento-stat bento-stat-light bento-stat-100 reveal">
-          <span class="bento-stat-number">100<span class="symbol">%</span></span>
-          <span class="bento-stat-label"><strong>Hecho a mano</strong>No hacemos muebles en serie. Cada uno se fabrica cuando lo pides.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <div class="materiales reveal">
-        <div class="materiales-head">
-          <h3>Nuestra madera principal: flor morado</h3>
-          <p>Con ella hacemos la mayoría de nuestros muebles. Es firme, se deja trabajar bien y queda muy bonita con el acabado.</p>
-        </div>
-        <div class="material-feature">
-          <div class="material-feature-media">
-            <img src="assets/quercus-petraeaarbol.webp" alt="Árbol de flor morado" width="880" height="584" loading="lazy" decoding="async">
-          </div>
-          <ul class="material-feature-list">
-            <li><strong>Resistente y duradera</strong> Aguanta bien el uso diario de una casa sin perder firmeza con el tiempo.</li>
-            <li><strong>Acabado excelente</strong> Su veta y color permiten un pulido fino y uniforme en cada mueble.</li>
-            <li><strong>Buena relación precio-calidad</strong> Es una madera fina a un precio razonable.</li>
-            <li><strong>Fácil de trabajar</strong> Se deja tallar y ensamblar con precisión, por eso sirve para diseños con detalle.</li>
+      <!-- Detalles alrededor de un sofá -->
+      <div class="detalles">
+        <h3 class="detalles-title">Cuidamos cada detalle</h3>
+        <div class="detalles-grid">
+          <ul class="detalles-col detalles-izq">
+            <li><strong>Madera flor morado</strong>Firme, aguanta el uso diario y queda muy bonita con el acabado.</li>
+            <li><strong>Espuma certificada</strong>De Espumados, con sello CertiPUR-US e ISO 9001, 14001 y 45001.</li>
+            <li><strong>Hecho a mano</strong>Cada pieza se corta, se ensambla y se pule a mano.</li>
           </ul>
-        </div>
-
-        <div class="material-foam reveal">
-          <div class="material-foam-text">
-            <h4>Espuma certificada Espumados</h4>
-            <p>El relleno de nuestros sofás es espuma de alta densidad de <strong>Espumados</strong>, la empresa colombiana líder del sector con más de 45 años de trayectoria y acreditación internacional.</p>
-          </div>
-          <ul class="material-foam-badges">
-            <li class="material-foam-badge"><strong>Sello CertiPUR-US</strong><span>Espuma revisada por un laboratorio independiente</span></li>
-            <li class="material-foam-badge"><strong>ISO 9001, 14001 y 45001</strong><span>Normas de calidad, ambiente y seguridad en su planta</span></li>
-            <li class="material-foam-badge"><strong>Más de 45 años</strong><span>Fabricando espuma en Colombia</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="nosotros-video-feature reveal">
-      <video id="deliveryVideo" class="nosotros-video-feature-media" muted loop playsinline webkit-playsinline preload="none" poster="assets/nosotros_entrega_poster.webp">
-        <source src="assets/nosotros_entrega.mp4" type="video/mp4">
-      </video>
-      <div class="nosotros-video-feature-overlay"></div>
-      <p class="nosotros-video-feature-text"><strong>Te lo llevamos y lo dejamos armado.</strong> Cuando el mueble va con nuestro transporte, la instalación en tu casa está incluida.</p>
-    </div>
-
-  </section>
-
-  <section class="contacto" id="contacto">
-    <div class="wrap">
-      <div class="contacto-card reveal">
-        <div class="contacto-head">
-          <h2>Contáctanos</h2>
-          <p>Escríbenos, llámanos o visítanos, con gusto te atendemos.</p>
-        </div>
-        <div class="contacto-grid">
-          <div class="contacto-buttons">
-            <a class="contacto-btn contacto-btn-whatsapp" href="https://wa.me/message/ISVNRLUQCE27G1" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.75 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.35 1.12h0a8.94 8.94 0 0 0 6.55-15zM12.05 19.5a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.24.78.75-2.18-.18-.28a7.42 7.42 0 1 1 13.8-3.9 7.43 7.43 0 0 1-7.42 6.77zm4.08-5.56c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05a6.06 6.06 0 0 1-1.78-1.1 6.68 6.68 0 0 1-1.23-1.53c-.13-.22 0-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.05-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.05-.6.28-.2.22-.79.77-.79 1.87s.81 2.16.92 2.31c.11.15 1.6 2.44 3.87 3.42.54.23.96.37 1.29.48.54.17 1.03.15 1.42.09.43-.06 1.31-.53 1.5-1.05.18-.51.18-.95.13-1.05-.05-.1-.2-.16-.42-.27z"/></svg>
-              Escríbenos por WhatsApp
-            </a>
-            <a class="contacto-btn" href="tel:+573004928400">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 6.1 6.1l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              Llámanos: 300 492 8400
-            </a>
-            <a class="contacto-btn" href="mailto:ansulais31@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 6.5L12 13L21 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              ansulais31@gmail.com
-            </a>
-            <a class="contacto-btn" href="https://share.google/hEMMaEPkD1vYjZJ6r" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 22s7-7.58 7-12A7 7 0 0 0 5 10c0 4.42 7 12 7 12z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
-              Crr 51 # 76-32, Bogotá D.C.
-            </a>
-          </div>
-          <div class="contacto-info">
-            <h4>Horario de atención</h4>
-            <p>Lunes a sábado: 11:00 a.m. – 6:00 p.m.<br>Domingos: 11:00 a.m. – 3:00 p.m.</p>
-            <h4>Síguenos</h4>
-            <div class="social-links">
-              <a href="https://www.facebook.com/share/19EzTXUeZg/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 20.2091 20.2091 22 18 22H6C3.79086 22 2 20.2091 2 18V6ZM6 4C4.89543 4 4 4.89543 4 6V18C4 19.1046 4.89543 20 6 20H12V13H11C10.4477 13 10 12.5523 10 12C10 11.4477 10.4477 11 11 11H12V9.5C12 7.567 13.567 6 15.5 6H16.1C16.6523 6 17.1 6.44772 17.1 7C17.1 7.55228 16.6523 8 16.1 8H15.5C14.6716 8 14 8.67157 14 9.5V11H16.1C16.6523 11 17.1 11.4477 17.1 12C17.1 12.5523 16.6523 13 16.1 13H14V20H18C19.1046 20 20 19.1046 20 18V6C20 4.89543 19.1046 4 18 4H6Z" fill="currentColor"/>
-                </svg>
-              </a>
-              <a href="https://www.instagram.com/ansulais?igsi=dTBqdHJocHM2dnRr&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                  <path fill="currentColor" d="M22.3,8.4c-0.8,0-1.4,0.6-1.4,1.4c0,0.8,0.6,1.4,1.4,1.4c0.8,0,1.4-0.6,1.4-1.4C23.7,9,23.1,8.4,22.3,8.4z"/>
-                  <path fill="currentColor" d="M16,10.2c-3.3,0-5.9,2.7-5.9,5.9s2.7,5.9,5.9,5.9s5.9-2.7,5.9-5.9S19.3,10.2,16,10.2z M16,19.9c-2.1,0-3.8-1.7-3.8-3.8   c0-2.1,1.7-3.8,3.8-3.8c2.1,0,3.8,1.7,3.8,3.8C19.8,18.2,18.1,19.9,16,19.9z"/>
-                  <path fill="currentColor" d="M20.8,4h-9.5C7.2,4,4,7.2,4,11.2v9.5c0,4,3.2,7.2,7.2,7.2h9.5c4,0,7.2-3.2,7.2-7.2v-9.5C28,7.2,24.8,4,20.8,4z M25.7,20.8   c0,2.7-2.2,5-5,5h-9.5c-2.7,0-5-2.2-5-5v-9.5c0-2.7,2.2-5,5-5h9.5c2.7,0,5,2.2,5,5V20.8z"/>
-                </svg>
-              </a>
-              <a href="https://www.tiktok.com/@ansulais?_r=1&_t=ZS-996OWQ08Us6" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M10 12C8.34315 12 7 13.3431 7 15C7 16.6569 8.34315 18 10 18C11.6569 18 13 16.6569 13 15V6C13.3333 7 14.6 9 17 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
+          <figure class="detalles-foto">
+            <img src="assets/catalogo/salas/sofa_patas_metal/sofa_frente.webp" alt="Sofá Andino tapizado en tela terracota con patas de metal" width="1024" height="1024" loading="lazy" decoding="async">
+            <!-- En celular: un detalle a la vez sobre la pared vacía de la foto (lo llena el JS con la lista) -->
+            <div class="det-pop">
+              <button class="det-nav" type="button" data-paso="-1" aria-label="Detalle anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <p class="det-texto" aria-live="polite"><strong></strong><span></span></p>
+              <button class="det-nav" type="button" data-paso="1" aria-label="Detalle siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
+            <div class="det-barras" aria-hidden="true"></div>
+            <a class="det-ver" href="catalogo-salas.html?pieza=sofa-andino" aria-label="Ver el Sofá Andino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 6l12 12M18 8v10H8"/></svg></a>
+          </figure>
+          <ul class="detalles-col detalles-der">
+            <li><strong>La tela que escojas</strong>Tú eliges el color y la textura.</li>
+            <li><strong>A la medida</strong>Ajustamos largo, fondo y alto a tu espacio.</li>
+            <li><strong>Garantía de 1 año</strong>Contra defectos de fabricación, desde la entrega.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid4 entrega">
+        <div class="entrega-text">
+          <p><strong>Te lo llevamos y lo dejamos armado.</strong>Cuando el mueble va con nuestro transporte, la instalación en tu casa está incluida.</p>
+        </div>
+        <div class="entrega-media">
+          <video id="deliveryVideo" muted loop playsinline webkit-playsinline preload="none" poster="assets/nosotros_entrega_poster.webp">
+            <source src="assets/nosotros_entrega.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+      <div class="wrap">
+      <div class="contacto-head">
+        <h2 class="seccion-title">Contáctanos</h2>
+        <p>¿Tienes un mueble en mente? Escríbenos con la idea, una foto o las medidas y te ayudamos a cotizarlo.</p>
+      </div>
+      <div class="grid4 contacto-grid">
+        <div>
+          <h3>WhatsApp</h3>
+          <a href="https://wa.me/message/ISVNRLUQCE27G1" target="_blank" rel="noopener noreferrer">Escríbenos</a>
+          <h3>Teléfono</h3>
+          <a href="tel:+573004928400">300 492 8400</a>
+        </div>
+        <div>
+          <h3>Almacén</h3>
+          <a href="https://share.google/hEMMaEPkD1vYjZJ6r" target="_blank" rel="noopener noreferrer">Crr 51 # 76-32, Bogotá D.C.</a>
+        </div>
+        <div>
+          <h3>Horario</h3>
+          <p>Lunes a sábado, de 11:00 a.m. a 6:00 p.m.<br>Domingos, de 11:00 a.m. a 3:00 p.m.</p>
+        </div>
+        <div>
+          <h3>Correo</h3>
+          <a href="mailto:ansulais31@gmail.com">ansulais31@gmail.com</a>
+          <h3>Redes</h3>
+          <div class="contacto-redes">
+            <a href="https://www.instagram.com/ansulais?igsi=dTBqdHJocHM2dnRr&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/share/19EzTXUeZg/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.tiktok.com/@ansulais?_r=1&_t=ZS-996OWQ08Us6" target="_blank" rel="noopener noreferrer">TikTok</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <footer class="site-footer">
-    <div class="wrap footer-top">
-      <div class="footer-brand">
-        <span class="footer-logo-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340.36 440.13" aria-hidden="true">
-            <path fill="currentColor" d="M340.36,440.13h0s-93.46,0-93.46,0h0c-.83-50.35-41.89-90.73-92.24-90.73h-56.31l-1.49,90.73H0V0h0c55.52,0,100.52,45.01,100.51,100.52v75.5s29.48,10.76,29.48,10.76c58.68,21.41,111.61,57.1,150.95,105.62,22.8,28.12,39.91,57.88,49.43,90.9,5.9,20.47,9.99,40.51,9.99,56.83ZM100.52,184.7v88.69h63.7c8.02,0,11.27-10.33,4.69-14.92l-68.39-73.77Z"/>
-          </svg>
-        </span>
-        <p class="footer-tagline">Muebles tapizados y de madera hechos para acompañar tu día a día.</p>
-        <div class="social-links">
-          <a href="https://www.facebook.com/share/19EzTXUeZg/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 20.2091 20.2091 22 18 22H6C3.79086 22 2 20.2091 2 18V6ZM6 4C4.89543 4 4 4.89543 4 6V18C4 19.1046 4.89543 20 6 20H12V13H11C10.4477 13 10 12.5523 10 12C10 11.4477 10.4477 11 11 11H12V9.5C12 7.567 13.567 6 15.5 6H16.1C16.6523 6 17.1 6.44772 17.1 7C17.1 7.55228 16.6523 8 16.1 8H15.5C14.6716 8 14 8.67157 14 9.5V11H16.1C16.6523 11 17.1 11.4477 17.1 12C17.1 12.5523 16.6523 13 16.1 13H14V20H18C19.1046 20 20 19.1046 20 18V6C20 4.89543 19.1046 4 18 4H6Z" fill="currentColor"/>
-            </svg>
-          </a>
-          <a href="https://www.instagram.com/ansulais?igsi=dTBqdHJocHM2dnRr&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-              <path fill="currentColor" d="M22.3,8.4c-0.8,0-1.4,0.6-1.4,1.4c0,0.8,0.6,1.4,1.4,1.4c0.8,0,1.4-0.6,1.4-1.4C23.7,9,23.1,8.4,22.3,8.4z"/>
-              <path fill="currentColor" d="M16,10.2c-3.3,0-5.9,2.7-5.9,5.9s2.7,5.9,5.9,5.9s5.9-2.7,5.9-5.9S19.3,10.2,16,10.2z M16,19.9c-2.1,0-3.8-1.7-3.8-3.8   c0-2.1,1.7-3.8,3.8-3.8c2.1,0,3.8,1.7,3.8,3.8C19.8,18.2,18.1,19.9,16,19.9z"/>
-              <path fill="currentColor" d="M20.8,4h-9.5C7.2,4,4,7.2,4,11.2v9.5c0,4,3.2,7.2,7.2,7.2h9.5c4,0,7.2-3.2,7.2-7.2v-9.5C28,7.2,24.8,4,20.8,4z M25.7,20.8   c0,2.7-2.2,5-5,5h-9.5c-2.7,0-5-2.2-5-5v-9.5c0-2.7,2.2-5,5-5h9.5c2.7,0,5,2.2,5,5V20.8z"/>
-            </svg>
-          </a>
-          <a href="https://www.tiktok.com/@ansulais?_r=1&_t=ZS-996OWQ08Us6" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M10 12C8.34315 12 7 13.3431 7 15C7 16.6569 8.34315 18 10 18C11.6569 18 13 16.6569 13 15V6C13.3333 7 14.6 9 17 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-inner">
+        <p>&copy; 2026 ANSULAIS S.A.S., NIT 900963049</p>
+        <div class="pie-legal">
+          <a href="terminos.html">Términos y condiciones</a>
+          <a href="privacidad.html">Política de privacidad</a>
+          <a href="reembolsos.html">Cambios y devoluciones</a>
         </div>
-      </div>
-
-      <div class="footer-col">
-        <h4>Enlaces</h4>
-        <a href="#inicio">Inicio</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="catalogo.html">Catálogo</a>
-        <a href="#contacto">Contacto</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Visítanos</h4>
-        <p>Crr 51 # 76-32<br>Bogotá D.C.</p>
-        <a href="mailto:ansulais31@gmail.com">ansulais31@gmail.com</a>
-        <a href="https://wa.me/message/ISVNRLUQCE27G1" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
-      </div>
-    </div>
-
-    <div class="wrap footer-bottom">
-      <p>&copy; 2026 ANSULAIS S.A.S. · NIT 900963049 · Todos los derechos reservados.</p>
-      <div class="footer-legal">
-        <a href="terminos.html">Términos y condiciones</a>
-        <span aria-hidden="true">·</span>
-        <a href="privacidad.html">Política de privacidad</a>
-        <span aria-hidden="true">·</span>
-        <a href="reembolsos.html">Cambios y devoluciones</a>
       </div>
     </div>
   </footer>
 
-
   <script>
-    // ---------- Page loader ----------
+    // ---------- Pantalla de carga ----------
     function hidePageLoader() {
       var loader = document.getElementById('pageLoader');
       if (loader) loader.classList.add('is-hidden');
@@ -1975,295 +1230,109 @@
     window.addEventListener('load', hidePageLoader);
     setTimeout(hidePageLoader, 4000);
 
-    // ---------- Nav search (tap to expand on mobile) ----------
+    // ---------- Menú en celular ----------
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.textContent = open ? 'Cerrar' : 'Menú';
+    }
+    menuToggle.addEventListener('click', function () {
+      setMenu(!navLinks.classList.contains('open'));
+    });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+
+    // ---------- Buscador del menú (en celular la lupa abre el campo) ----------
     var navSearchForm = document.getElementById('navSearchForm');
     var navSearchInput = document.getElementById('navSearchInput');
     var navSearchToggle = document.getElementById('navSearchToggle');
-    var isMobileSearch = function () { return window.matchMedia('(max-width: 900px)').matches; };
+    var isMobileNav = function () { return window.matchMedia('(max-width: 760px)').matches; };
+
+    function goSearch() {
+      var q = navSearchInput.value.trim();
+      window.location.href = 'search.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    }
 
     navSearchToggle.addEventListener('click', function () {
-      if (isMobileSearch() && !navSearchForm.classList.contains('is-open')) {
+      if (isMobileNav() && !navSearchForm.classList.contains('is-open')) {
         navSearchForm.classList.add('is-open');
+        setMenu(false);
         navSearchInput.focus();
         return;
       }
-      navSearchForm.submit();
-    });
-
-    document.addEventListener('click', function (e) {
-      if (isMobileSearch() && navSearchForm.classList.contains('is-open') && !navSearchForm.contains(e.target)) {
-        navSearchForm.classList.remove('is-open');
-      }
+      goSearch();
     });
 
     navSearchForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var q = navSearchInput.value.trim();
-      window.location.href = 'search.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+      goSearch();
     });
 
-
-    var offerPool = [
-      { name: "Sala en L Aurora", href: "catalogo-salas.html", img: "assets/catalogo/salas/salaL_basica2/sala_frente-sm.webp" },
-      { name: "Sala en L Bruma", href: "catalogo-salas.html", img: "assets/catalogo/salas/salaL_lineascojines/sala_frente-sm.webp" },
-      { name: "Sala en L Vela", href: "catalogo-salas.html", img: "assets/catalogo/salas/salaL_un_brazo/sofa_de_frente-sm.webp" },
-      { name: "Sala en L Cofre", href: "catalogo-salas.html", img: "assets/catalogo/salas/sala_L_baul/sofa_de_frente-sm.webp" },
-      { name: "Sofá Cedro", href: "catalogo-salas.html", img: "assets/catalogo/salas/sala_basemadera_hastabrazos/sofa_defrente-sm.webp" },
-      { name: "Sala Modular Toscana", href: "catalogo-salas.html", img: "assets/catalogo/salas/salamodular_cuero/salaL_frente-sm.webp" },
-      { name: "Sofá en L Nova", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofaL_patasdelgadas/sofa_de_frente-sm.webp" },
-      { name: "Sofá en L Rincón", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofaL_unbrazoy_pared/sala_frente-sm.webp" },
-      { name: "Sofá Dueto", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_2_puestos_botones/sofa_de_frente-sm.webp" },
-      { name: "Sofá Esencial", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_basico/sofa_de_frente-sm.webp" },
-      { name: "Sofá Cala", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_curvas/sofa_frente-sm.webp" },
-      { name: "Sofá Bruno", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_dospuestos_capitoneado4puntos/sofa_frente-sm.webp" },
-      { name: "Sofá Urbano", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_pata_metal2/sofa_frente-sm.webp" },
-      { name: "Sofá Roble", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_patas_madera/sofa_de_frente-sm.webp" },
-      { name: "Sofá Andino", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_patas_metal/sofa_frente-sm.webp" },
-      { name: "Sofá Vega", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_patas_redondas/sofa_frente-sm.webp" },
-      { name: "Sofá Prado", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_simple_sinlineas/sofa_frente-sm.webp" },
-      { name: "Sofá Sena", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_tres_puestos_lineas_cojines/sofa_frente-sm.webp" },
-      { name: "Sofá Trío", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_trespuestos_botones/sofa_de_frente-sm.webp" },
-      { name: "Sofá Cama Sauco", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_L_pequena/salaLpequenadefrente-sm.webp" },
-      { name: "Sofá Cama Aldo", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_botones/sofa_frente-sm.webp" },
-      { name: "Sofá Cama Fresno", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_costurasvstas/sofa_frente-sm.webp" },
-      { name: "Sofá Cama Haya", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_lineas/sofa_frente-sm.webp" },
-      { name: "Sofá Cama Olmo", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_lineas_cojines/sofa_de_frente-sm.webp" },
-      { name: "Sofá Encina", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofatrespuestos_patamadera/sofa_frente-sm.webp" },
-      { name: "Sala en L Costa", href: "catalogo-salas.html", img: "assets/catalogo/salas/SalaL_bajamoderna/sala_frente-sm.webp" },
-      { name: "Sala en L Delta", href: "catalogo-salas.html", img: "assets/catalogo/salas/salaL_redonda/sala_frente-sm.webp" },
-      { name: "Sofá Valle", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_con_mesasoporte/sofa_frente-sm.webp" },
-      { name: "Sofá Liria", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_lineaenespaldar/sofa_frente-sm.webp" },
-      { name: "Sofá Guayacán", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_madera_al_frente/sofa_frente-sm.webp" },
-      { name: "Sofá Sierra", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_patasU_cuadrada/sofa_frente-sm.webp" },
-      { name: "Sofá Tíbar", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofa_rustico/sofa_frente-sm.webp" },
-      { name: "Sofá Cama Pampa", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_kremaconrayas/sofa_frente-sm.webp" },
-      { name: "Sofá Cama Milo", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_patasmetalicas/sofa_frente-sm.webp" },
-      { name: "Sofá Iris", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofarayasasientoyespaldar/sofafrente-sm.webp" },
-      { name: "Sofá Ceiba", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofaestructuramadera1/sofa1-sm.webp" },
-      { name: "Sofá Raíz", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofamadera2/sofa1-sm.webp" },
-      { name: "Sofá Arrayán", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofamadera3_brazoscurvos/sofa1-sm.webp" },
-      { name: "Sofá Samán", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofamaderacurvo/sofa1-sm.webp" },
-      { name: "Sofá Cama Laurel", href: "catalogo-salas.html", img: "assets/catalogo/salas/sofacama_brazosredondos/sofa_frente-sm.webp" },
-      { name: "Comedor Carrara", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/Comedor4puestos_tapamarmolizada/comedor1-sm.webp" },
-      { name: "Comedor Arco", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor4puestos_maderamesaconcava/comedor1-sm.webp" },
-      { name: "Comedor Cristal", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor4puestos_semividrio/comedor1-sm.webp" },
-      { name: "Comedor Duna", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor4puestos_vidrio/comedor1-sm.webp" },
-      { name: "Comedor Vera", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor4puestosbanca_semividrio/comedor1-sm.webp" },
-      { name: "Comedor Kioto", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor4puestosvidrio_mesabarril/comedor1-sm.webp" },
-      { name: "Comedor Praga", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor4puestosvidriomesabarril_tonooscuro/comedor1-sm.webp" },
-      { name: "Comedor Amalfi", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestos_banca_semividrio/comedor1-sm.webp" },
-      { name: "Comedor Capri", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestos_basemetalica/comedor1-sm.webp" },
-      { name: "Comedor Positano", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestos_madera/comedor1-sm.webp" },
-      { name: "Comedor Sabana", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestos_tapablanca/comedor1-sm.webp" },
-      { name: "Comedor Meseta", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestos_tapamadera/comedor1-sm.webp" },
-      { name: "Comedor Altiplano", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestos_vidriomacizo/comedor1-sm.webp" },
-      { name: "Comedor Cordillera", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestosbanca_expandible/comedor1-sm.webp" },
-      { name: "Comedor Boreal", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestosmadera_basecruzada/comedor1-sm.webp" },
-      { name: "Comedor Austral", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestosmadera_vidrioenelcentro/comedor1-sm.webp" },
-      { name: "Comedor Solsticio", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedor6puestossemividrio_sillacoca/comedor1-sm.webp" },
-      { name: "Comedor Equinoccio", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedorexpandible_baseV/comedor1-sm.webp" },
-      { name: "Comedor Ártico", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedorexpandible_tapacircular/comedor1-sm.webp" },
-      { name: "Comedor Nórdico", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedorovalado_basedobleapalillada/comedor1-sm.webp" },
-      { name: "Comedor Escandia", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedorredondo_basecono/comedor1-sm.webp" },
-      { name: "Comedor Nube", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedortaparedonda_baseapalillada/comedor1-sm.webp" },
-      { name: "Comedor Roca", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedorunicolortaparedonda/comedor-sm.webp" },
-      { name: "Comedor Basalto", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedorvidrio4puestos/comedor1-sm.webp" },
-      { name: "Comedor Pilar", href: "catalogo-comedores.html", img: "assets/catalogo/comedores/comedoresquinascurvas/comedor1-sm.webp" },
-      { name: "Alcoba Listón", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camatableroexpandido/cama1-sm.webp" },
-      { name: "Alcoba Ámbar", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camatableroexpandido_mesasuncajon/cama1-sm.webp" },
-      { name: "Alcoba Ocaso", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camatableroextendido_mesasflotantesuncajon/cama1-sm.webp" },
-      { name: "Alcoba Cacao", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/tableroextendidoduotono/cama1-sm.webp" },
-      { name: "Alcoba Faro", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/tableroextendidoduotonoluces/cama1-sm.webp" },
-      { name: "Alcoba Lino", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camadoble_bicolor/cama1-sm.webp" },
-      { name: "Alcoba Alba", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camaduotono/cama1-sm.webp" },
-      { name: "Alcoba Luna", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camaespaldarsemicurvo_doble/cama1-sm.webp" },
-      { name: "Alcoba Brisa", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/duotonodoslineas/cama1-sm.webp" },
-      { name: "Cama Nido Plaza", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camanido_espaldarcapitoneado/cama1-sm.webp" },
-      { name: "Cama Nido Niebla", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camanido_espaldargris_doble/cama1-sm.webp" },
-      { name: "Cama Nido Arena", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camanido_espaldartapizado/cama1-sm.webp" },
-      { name: "Cama Sencilla Arca", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camasencilla_cajones/cama1-sm.webp" },
-      { name: "Cama Nido Trigo", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camacunaduotono/cama1-sm.webp" },
-      { name: "Alcoba Arcilla", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camalineasespaldar_cajones/cama1-sm.webp" },
-      { name: "Alcoba Nácar", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/espaldarextendidoblanco_natural/cama1-sm.webp" },
-      { name: "Alcoba Prisma", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/espaldargeometrico/cama1-sm.webp" },
-      { name: "Alcoba Marco", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/espaldarmarcotapizado/cama1-sm.webp" },
-      { name: "Alcoba Marfil", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/espaldartapizadodecape/cama1-sm.webp" },
-      { name: "Alcoba Canela", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/espaldartapizadolineas/cama1-sm.webp" },
-      { name: "Alcoba Junco", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/tableroextendidopalitos/cama1-sm.webp" },
-      { name: "Alcoba Abedul", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camacajones_lineaspintadas/cama1-sm.webp" },
-      { name: "Cama Cuna Nogal", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camacuna/cama1-sm.webp" },
-      { name: "Alcoba Coral", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/camacurvasesquinas_cajones/cama-sm.webp" },
-      { name: "Alcoba Serena", href: "catalogo-alcobas.html", img: "assets/catalogo/alcobas/clasicaclasica/cama1-sm.webp" },
-      { name: "Mueble de TV Magdalena", href: "catalogo-muebles-tv.html", img: "assets/catalogo/otros/muebles-tv/flotantecompleto/mueble1-sm.webp" },
-      { name: "Mueble de TV Cauca", href: "catalogo-muebles-tv.html", img: "assets/catalogo/otros/muebles-tv/flotantedospisos/mesa1-sm.webp" },
-      { name: "Mueble de TV Sinú", href: "catalogo-muebles-tv.html", img: "assets/catalogo/otros/muebles-tv/flotanteduotono/mesa1-sm.webp" },
-      { name: "Mueble de TV Atrato", href: "catalogo-muebles-tv.html", img: "assets/catalogo/otros/muebles-tv/mueble1_4cajones/mesa1-sm.webp" },
-      { name: "Mueble de TV Guaviare", href: "catalogo-muebles-tv.html", img: "assets/catalogo/otros/muebles-tv/mueble2_redondeado/mesa1-sm.webp" },
-      { name: "Mueble de TV Orinoco", href: "catalogo-muebles-tv.html", img: "assets/catalogo/otros/muebles-tv/muebleduotono/mesa1-sm.webp" },
-      { name: "Mueble de TV Arauca", href: "catalogo-muebles-tv.html", img: "assets/catalogo/otros/muebles-tv/mueblesencillo4cajones/mesa1-sm.webp" },
-      { name: "Mesa de noche Lucero", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesablanca_ladosredondos/mesa1-sm.webp" },
-      { name: "Mesa de noche Cometa", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesacajonescurvos/mesa1-sm.webp" },
-      { name: "Mesa de noche Orión", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesadenocheflotanteduotono/mesa-sm.webp" },
-      { name: "Mesa de noche Sirio", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesaduotono4uncajon/mesa-sm.webp" },
-      { name: "Mesa de noche Antares", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesaduotono_uncajon/mesa_frente-sm.webp" },
-      { name: "Mesa de noche Polaris", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesaduotonopataslargas/mesa-sm.webp" },
-      { name: "Mesa de noche Eclipse", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesaenchapenegro/mesa-sm.webp" },
-      { name: "Mesa de noche Astro", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesaflotante/mesa-sm.webp" },
-      { name: "Mesa de noche Selene", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesahueco/mesa-sm.webp" },
-      { name: "Mesa de noche Altair", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesahuecodoscajones/mesa-sm.webp" },
-      { name: "Mesa de noche Rigel", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesahuecodoscajones2/mesa-sm.webp" },
-      { name: "Mesa de noche Vesta", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesapataslargasdoscajones3/mesa-sm.webp" },
-      { name: "Mesa de noche Perseo", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesasencilla2duotono/mesa-sm.webp" },
-      { name: "Mesa de noche Andrómeda", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesasencilla3/mesa-sm.webp" },
-      { name: "Mesa de noche Casiopea", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesasencillasuotono/mesa-sm.webp" },
-      { name: "Mesa de noche Fénix", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesasimple/mesa-sm.webp" },
-      { name: "Mesa de noche Centauro", href: "catalogo-mesas-noche.html", img: "assets/catalogo/otros/mesas-noche/mesasimplepataslargas/mesa-sm.webp" },
-      { name: "Mesa de centro Ágata", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/duotonobase2apoyos/mesa1-sm.webp" },
-      { name: "Mesa de centro Jade", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesacajon/mesa1-sm.webp" },
-      { name: "Mesa de centro Ónix", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesadoblepiso/mesa1-sm.webp" },
-      { name: "Mesa de centro Cuarzo", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesaduotonocajon/mesa1-sm.webp" },
-      { name: "Mesa de centro Topacio", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesaduotonodobledivision/mesa1-sm.webp" },
-      { name: "Mesa de centro Perla", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesahuevotrespatas/mesa1-sm.webp" },
-      { name: "Mesa de centro Ópalo", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesaovalo_apalillado/mesa1-sm.webp" },
-      { name: "Mesa de centro Esmeralda", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesaovalo_dosapoyos/mesa1-sm.webp" },
-      { name: "Mesa de centro Jaspe", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesapataslargas/mesa1-sm.webp" },
-      { name: "Mesa de centro Turquesa", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesaredondatapablanca/mesa1-sm.webp" },
-      { name: "Mesa de centro Obsidiana", href: "catalogo-mesas-centro.html", img: "assets/catalogo/otros/mesas-centro/mesasencillapataescandinaba/mesa1-sm.webp" }
-    ];
-
-    (function renderOfferScroll() {
-      var track = document.getElementById('quequieresScroll');
-      if (!track) return;
-      // Mismo slug que usan los catálogos para leer ?pieza= ("Sofá Cama Laurel" → "sofa-cama-laurel").
-      var slugPieza = function (str) {
-        return String(str).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      };
-      var shuffled = offerPool.slice();
-      for (var i = shuffled.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = shuffled[i];
-        shuffled[i] = shuffled[j];
-        shuffled[j] = tmp;
+    document.addEventListener('click', function (e) {
+      if (navSearchForm.classList.contains('is-open') && !navSearchForm.contains(e.target)) {
+        navSearchForm.classList.remove('is-open');
       }
-      shuffled.slice(0, 16).forEach(function (item, index) {
-        var a = document.createElement('a');
-        a.className = 'quequieres-item reveal reveal-delay-' + (index % 3);
-        // Lleva directo a la pieza (el catálogo la abre con ?pieza=<nombre-en-slug>).
-        a.href = item.href + '?pieza=' + slugPieza(item.name);
-        a.innerHTML =
-          '<img src="' + item.img + '" alt="' + item.name + '" width="600" height="600" loading="lazy" decoding="async">' +
-          '<span class="quequieres-item-label">' + item.name + '</span>';
-        track.appendChild(a);
+    });
+
+    // ---------- Video de la entrega: solo se descarga y reproduce cuando se ve en pantalla ----------
+    var video = document.getElementById('deliveryVideo');
+    if (video && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            try { video.playbackRate = 0.6; } catch (e) {}
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.25 }).observe(video);
+    }
+
+    // "Cuidamos cada detalle" en celular: un detalle a la vez sobre la foto.
+    // Toma los textos de la lista de computador, así no se escriben dos veces.
+    (function () {
+      var foto = document.querySelector('.detalles-foto');
+      var texto = foto && foto.querySelector('.det-texto');
+      if (!texto) return;
+      var detalles = Array.prototype.map.call(document.querySelectorAll('.detalles-col li'), function (li) {
+        var titulo = li.querySelector('strong').textContent;
+        return { titulo: titulo, desc: li.textContent.slice(titulo.length).trim() };
       });
-
-      var prevBtn = document.querySelector('.quequieres-arrow-prev');
-      var nextBtn = document.querySelector('.quequieres-arrow-next');
-
-      function offerStep() {
-        var item = track.querySelector('.quequieres-item');
-        var gap = 18;
-        var width = item ? item.getBoundingClientRect().width : 290;
-        return (width + gap) * 2;
+      var barras = foto.querySelector('.det-barras');
+      detalles.forEach(function () { barras.appendChild(document.createElement('i')); });
+      var actual = 0;
+      function mostrar(i, animar) {
+        actual = (i + detalles.length) % detalles.length;
+        function poner() {
+          texto.querySelector('strong').textContent = detalles[actual].titulo;
+          texto.querySelector('span').textContent = detalles[actual].desc;
+          Array.prototype.forEach.call(barras.children, function (b, j) { b.classList.toggle('is-activa', j === actual); });
+          texto.classList.remove('is-cambiando');
+        }
+        if (!animar) return poner();
+        texto.classList.add('is-cambiando');
+        setTimeout(poner, 200);
       }
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', function () {
-          track.scrollBy({ left: -offerStep(), behavior: 'smooth' });
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', function () {
-          track.scrollBy({ left: offerStep(), behavior: 'smooth' });
-        });
-      }
+      foto.querySelectorAll('.det-nav').forEach(function (b) {
+        b.addEventListener('click', function () { mostrar(actual + Number(b.dataset.paso), true); });
+      });
+      // Deslizar el dedo de lado también cambia de detalle
+      var x0 = null;
+      foto.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      foto.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1), true);
+        x0 = null;
+      });
+      mostrar(0, false);
     })();
 
-    var deliveryVideo = document.getElementById('deliveryVideo');
-    if (deliveryVideo) {
-      var applyPlaybackRate = function () {
-        try { deliveryVideo.playbackRate = 0.6; } catch (e) {}
-      };
-      applyPlaybackRate();
-      deliveryVideo.addEventListener('loadedmetadata', applyPlaybackRate);
-
-      var tryPlayVideo = function () {
-        var playPromise = deliveryVideo.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(function () {});
-        }
-      };
-
-      // El video (~3 MB) solo se descarga y reproduce cuando su sección está cerca de la
-      // pantalla, y se pausa al salir de ella. Así no compite con el resto de la carga inicial.
-      var videoInView = false;
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            videoInView = entry.isIntersecting;
-            if (videoInView) tryPlayVideo(); else deliveryVideo.pause();
-          });
-        }, { rootMargin: '200px 0px' }).observe(deliveryVideo);
-      } else {
-        videoInView = true;
-        tryPlayVideo();
-      }
-
-      // Algunos móviles (modo ahorro de batería) bloquean el autoplay hasta el primer toque
-      var resumeVideoOnInteraction = function () {
-        if (videoInView && deliveryVideo.paused) tryPlayVideo();
-      };
-      document.addEventListener('touchstart', resumeVideoOnInteraction, { once: true, passive: true });
-      document.addEventListener('click', resumeVideoOnInteraction, { once: true });
-    }
-
-    var menuToggle = document.getElementById('menuToggle');
-    var navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', function () {
-      var isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-    });
-    navLinks.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    var scrollSpySections = Array.prototype.map.call(
-      navLinks.querySelectorAll('a[href^="#"]'),
-      function (link) {
-        return { link: link, section: document.getElementById(link.getAttribute('href').slice(1)) };
-      }
-    ).filter(function (item) { return item.section; });
-
-    function updateActiveNavLink() {
-      var scrollPos = window.scrollY + 110;
-      var current = scrollSpySections[0];
-      scrollSpySections.forEach(function (item) {
-        if (item.section.offsetTop <= scrollPos) current = item;
-      });
-      scrollSpySections.forEach(function (item) {
-        item.link.classList.toggle('is-featured', item === current);
-      });
-    }
-
-    if (scrollSpySections.length) {
-      window.addEventListener('scroll', updateActiveNavLink, { passive: true });
-      updateActiveNavLink();
-    }
-
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      revealObserver.observe(el);
-    });
   </script>
 
   <script>
