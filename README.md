@@ -43,7 +43,7 @@ Cada página es independiente: su CSS va en un `<style>` y su JS en un `<script>
 
 Convenciones que se repiten en todas las páginas:
 - Colores como variables CSS en `:root` (`--beige-light`, `--maroon-deep`, `--wood`, etc.).
-- Tipografía Montserrat desde Google Fonts. Es el único servicio externo del sitio.
+- Tipografía Montserrat en `web/assets/montserrat.woff2` (un solo archivo, pesos 400 a 800). El sitio no carga nada de servicios externos.
 - Animación al hacer scroll: clase `.reveal` + `IntersectionObserver`.
 - Las media queries van **después** de la regla base del mismo componente. Si quedan antes, la regla base las pisa.
 

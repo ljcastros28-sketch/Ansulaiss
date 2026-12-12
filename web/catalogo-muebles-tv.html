@@ -22,10 +22,17 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Letra Montserrat servida desde el propio sitio (antes venía de Google y frenaba la carga) */
+  @font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('assets/montserrat.woff2') format('woff2');
+  }
+
   :root {
     --beige: #f8f2de; --beige-tint: #fdfbf3; --beige-light: #fdf8ec;
     --maroon: #1a1a1a; --maroon-deep: #0f0f0f; --maroon-hover: #2b2b2b;
@@ -714,6 +721,29 @@
     .lightbox-caption h3 { font-size: 30px; }
     .lightbox-whatsapp { width: 100%; justify-content: center; margin-top: 22px; }
   }
+
+  /* ---------- ANIMACIONES AL BAJAR ---------- */
+  /* Solo existen cuando el JS pone la clase .anima en <html> (si la persona pidió
+     menos movimiento en su equipo, no se pone y todo se ve quieto). */
+  .anima [data-anim] {
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      clip-path 0.7s cubic-bezier(0.25, 0.7, 0.2, 1);
+    transition-delay: var(--retraso, 0s);
+  }
+  /* Textos: suben y aparecen */
+  .anima [data-anim="sube"]:not(.en-vista) { opacity: 0; transform: translateY(30px); }
+  /* Fotos: se destapan de abajo hacia arriba */
+  .anima [data-anim="destapa"] { clip-path: inset(0 0 0 0); }
+  .anima [data-anim="destapa"]:not(.en-vista) { clip-path: inset(100% 0 0 0); }
+  /* Logo grande de la portada: sube mientras se descubre */
+  .anima [data-anim="logo"] { clip-path: inset(0 0 -10% 0); }
+  .anima [data-anim="logo"]:not(.en-vista) { clip-path: inset(0 0 100% 0); transform: translateY(35%); }
+  /* Parallax: la foto va un poco más lenta que la página (usa translate/scale
+     sueltos para no pelear con el zoom de las fotos al pasar el mouse) */
+  .anima .px { scale: 1.12; translate: 0 var(--py, 0px); }
+  .cifra strong { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -1169,8 +1199,21 @@
       var loader = document.getElementById('pageLoader');
       if (loader) loader.classList.add('is-hidden');
     }
+    // Se quita apenas están la foto principal (si hay) y la letra, sin esperar las demás fotos
+    (function () {
+      var foto = document.querySelector('img[fetchpriority="high"]');
+      var espera = [new Promise(function (listo) {
+        if (!foto || foto.complete) return listo();
+        foto.addEventListener('load', listo);
+        foto.addEventListener('error', listo);
+      })];
+      if (document.fonts && document.fonts.load) {
+        espera.push(document.fonts.load('400 16px Montserrat'), document.fonts.load('800 16px Montserrat'));
+      }
+      Promise.all(espera).then(hidePageLoader, hidePageLoader);
+    })();
     window.addEventListener('load', hidePageLoader);
-    setTimeout(hidePageLoader, 4000);
+    setTimeout(hidePageLoader, 2500);
 
     // ---------- Menú en celular ----------
     var menuToggle = document.getElementById('menuToggle');
@@ -1218,6 +1261,142 @@
         navSearchForm.classList.remove('is-open');
       }
     });
+
+    // ---------- Animaciones al bajar ----------
+    // Títulos y textos suben uno tras otro, las fotos se destapan de abajo hacia
+    // arriba, algunas fotos grandes van más lentas que la página (parallax) y las
+    // cifras cuentan. Los elementos se escogen aquí por su clase: no hay que marcar
+    // nada en el HTML. Si la persona pidió menos movimiento, no se hace nada.
+    (function () {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var SUBE = '.page-title, .seccion-title, .detalles-title, .sub-title, .search-title, .search-form, .legal-title, .big, '
+        + '.crumbs, .page-intro > *, .top-side, .top-facts > *, .top-hero-text, .coleccion-more, .otros-text, .nos-text, '
+        + '.nos-fig figcaption, .cifra, .detalles-col li, .entrega-text, .soon-grid > *, .contacto-head > p, '
+        + '.contacto-grid > *, .page-cta-grid > *, .pieza-info, .tile-info';
+      // Ojo: poner la cortina en el marco de la foto, nunca en el <img>. Si el <img> está
+      // tapado, el navegador cree que no se ve y no lo descarga hasta que empieza la animación.
+      var DESTAPA = '.top-hero, .pieza-media, .tile-media, .nos-media, .detalles-foto, .entrega-media';
+      var PARALLAX = '.top-hero img, .tile-media img, .detalles-foto img, .entrega-media video, .entrega-media img';
+
+      document.documentElement.classList.add('anima');
+
+      var elementos = [];
+      function marcar(selector, tipo) {
+        document.querySelectorAll(selector).forEach(function (el) {
+          if (el.dataset.anim) return;
+          el.dataset.anim = tipo;
+          elementos.push(el);
+        });
+      }
+      marcar('.top-logo', 'logo');
+      marcar(DESTAPA, 'destapa');
+      marcar(SUBE, 'sube');
+
+      function terminar(el, espera) {
+        // Al terminar se quita la marca para que el elemento vuelva a su estilo normal
+        setTimeout(function () { el.removeAttribute('data-anim'); el.style.removeProperty('--retraso'); }, espera);
+      }
+
+      var observador = new IntersectionObserver(function (entradas) {
+        var nuevos = [];
+        entradas.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          if (e.boundingClientRect.bottom < 0) {
+            // Ya quedó arriba (se bajó muy rápido o se volvió a mitad de página): se muestra sin animar
+            observador.unobserve(e.target);
+            e.target.removeAttribute('data-anim');
+          } else {
+            nuevos.push(e);
+          }
+        });
+        // Los que entran juntos aparecen en orden: de arriba abajo y de izquierda a derecha
+        nuevos.sort(function (a, b) {
+          return (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left);
+        });
+        nuevos.forEach(function (e, i) {
+          var retraso = Math.min(i, 5) * 0.05;
+          observador.unobserve(e.target);
+          e.target.style.setProperty('--retraso', retraso + 's');
+          e.target.classList.add('en-vista');
+          terminar(e.target, retraso * 1000 + 900);
+        });
+      }, { rootMargin: '100000px 0px -2% 0px' });
+
+      function empezar() { elementos.forEach(function (el) { observador.observe(el); }); }
+      // Se espera a que se vaya la pantalla de carga para que la entrada se alcance a ver
+      var cargando = document.getElementById('pageLoader');
+      if (!cargando || cargando.classList.contains('is-hidden')) {
+        empezar();
+      } else {
+        new MutationObserver(function (cambios, mo) {
+          if (!cargando.classList.contains('is-hidden')) return;
+          mo.disconnect();
+          setTimeout(empezar, 120);
+        }).observe(cargando, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      // Parallax: solo en fotos cuyo marco las recorta (si no, se saldrían del cuadro)
+      var conParallax = [];
+      document.querySelectorAll(PARALLAX).forEach(function (el) {
+        var marco = getComputedStyle(el.parentElement).overflow;
+        if (marco.indexOf('hidden') === -1 && marco.indexOf('clip') === -1) return;
+        el.classList.add('px');
+        conParallax.push(el);
+      });
+      if (conParallax.length) {
+        var enPantalla = [];
+        var pedido = false;
+        var vigia = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (e) {
+            var i = enPantalla.indexOf(e.target);
+            if (e.isIntersecting && i === -1) enPantalla.push(e.target);
+            if (!e.isIntersecting && i !== -1) enPantalla.splice(i, 1);
+          });
+          pedir();
+        }, { rootMargin: '120px 0px' });
+        conParallax.forEach(function (el) { vigia.observe(el); });
+        function pedir() {
+          if (pedido) return;
+          pedido = true;
+          requestAnimationFrame(mover);
+        }
+        function mover() {
+          pedido = false;
+          var alto = window.innerHeight;
+          enPantalla.forEach(function (el) {
+            var r = el.parentElement.getBoundingClientRect();
+            // -1 cuando el marco está abajo de la pantalla, 1 cuando ya se fue por arriba
+            var p = (alto / 2 - (r.top + r.height / 2)) / (alto / 2 + r.height / 2);
+            p = Math.max(-1, Math.min(1, p));
+            el.style.setProperty('--py', (p * r.height * 0.05).toFixed(1) + 'px');
+          });
+        }
+        window.addEventListener('scroll', pedir, { passive: true });
+        window.addEventListener('resize', pedir);
+      }
+
+      // Cifras (+30, +1000, 100 %): cuentan desde 0 cuando se ven
+      document.querySelectorAll('.cifra strong').forEach(function (cifra) {
+        var partes = cifra.textContent.match(/^(\D*)(\d+)(.*)$/);
+        if (!partes) return;
+        var final = Number(partes[2]);
+        cifra.setAttribute('aria-label', cifra.textContent);
+        cifra.textContent = partes[1] + '0' + partes[3];
+        var vigiaCifra = new IntersectionObserver(function (entradas) {
+          if (!entradas[0].isIntersecting) return;
+          vigiaCifra.disconnect();
+          var inicio = performance.now();
+          (function paso(ahora) {
+            var t = Math.min(1, (ahora - inicio) / 1600);
+            t = 1 - Math.pow(1 - t, 3);
+            cifra.textContent = partes[1] + Math.round(final * t) + partes[3];
+            if (t < 1) requestAnimationFrame(paso);
+          })(inicio);
+        }, { threshold: 0.6 });
+        vigiaCifra.observe(cifra);
+      });
+    })();
   </script>
 
   <script>
