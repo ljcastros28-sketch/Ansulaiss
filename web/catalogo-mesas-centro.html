@@ -465,10 +465,15 @@
   .lightbox-close svg { width: 18px; height: 18px; }
 
   /* El ancho sale del alto de la pantalla para que la foto cuadrada quepa entera */
-  .lightbox-media {
+  .lightbox-foto {
     position: relative;
     justify-self: end;
     width: min(100%, calc(100vh - 112px));
+  }
+  .lightbox-media {
+    position: relative;
+    width: 100%;
+    touch-action: pan-y pinch-zoom; /* de lado pasa la foto; hacia abajo sigue bajando la página */
     aspect-ratio: 1 / 1;
     overflow: hidden;
     background: var(--photo-bg);
@@ -489,6 +494,11 @@
   .lightbox-media.is-zoomed img { cursor: zoom-out; }
   .lightbox-media.is-zoomed { touch-action: none; }
 
+  /* Foto vecina que entra al deslizar con el dedo */
+  .lightbox-media .lightbox-vecina { pointer-events: none; visibility: hidden; transition: none; }
+
+  /* Lupa y flechas van sin cuadro de fondo, y las flechas por fuera de la foto, para
+     no tapar el mueble: a los lados en computador, debajo en tablet vertical y celular. */
   .lightbox-zoom,
   .lightbox-arrow {
     position: absolute;
@@ -498,23 +508,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(253, 248, 236, 0.92);
     color: var(--ink);
-    transition: background 0.2s ease;
+    transition: color 0.2s ease;
   }
   .lightbox-zoom:hover,
-  .lightbox-arrow:hover { background: var(--beige-light); }
+  .lightbox-arrow:hover { color: var(--terra); }
 
-  .lightbox-zoom { right: 0; bottom: 0; }
+  .lightbox-zoom { right: 0; bottom: 0; filter: drop-shadow(0 0 3px rgba(253, 248, 236, 0.9)); }
   .lightbox-zoom svg { width: 18px; height: 18px; }
   .lightbox-zoom .zoom-out,
   .lightbox-media.is-zoomed .lightbox-zoom .zoom-in { display: none; }
   .lightbox-media.is-zoomed .lightbox-zoom .zoom-out { display: block; }
 
-  .lightbox-arrow { top: 50%; transform: translateY(-50%); }
-  .lightbox-arrow svg { width: 20px; height: 20px; }
-  .lightbox-prev { left: 0; }
-  .lightbox-next { right: 0; }
+  .lightbox-arrow { top: 50%; height: 140px; transform: translateY(-50%); }
+  .lightbox-arrow svg { width: 28px; height: 28px; }
+  .lightbox-prev { left: -46px; }
+  .lightbox-next { right: -46px; }
+  .lightbox-barras { display: none; }
+  .lightbox-foto.una-foto .lightbox-arrow,
+  .lightbox-foto.una-foto .lightbox-barras { display: none; }
 
   .lightbox-caption {
     display: flex;
@@ -707,8 +719,19 @@
   /* Tablet vertical y celular: foto arriba, texto debajo */
   @media (max-width: 900px) {
     .lightbox { padding: 64px 32px 32px; }
-    .lightbox-inner { grid-template-columns: 1fr; gap: 24px; max-width: 640px; }
-    .lightbox-media { width: 100%; justify-self: stretch; }
+    .lightbox-inner { grid-template-columns: 1fr; gap: 14px; max-width: 640px; }
+    .lightbox-foto { width: 100%; justify-self: stretch; display: flex; flex-wrap: wrap; align-items: center; }
+    /* Debajo de la foto: flecha, una barrita por foto, flecha */
+    .lightbox-arrow { position: static; height: 44px; transform: none; }
+    .lightbox-arrow svg { width: 22px; height: 22px; }
+    .lightbox-prev { justify-content: flex-start; }
+    .lightbox-next { justify-content: flex-end; }
+    .lightbox-barras { flex: 1; display: flex; justify-content: center; gap: 6px; }
+    .lightbox-barras i { width: 28px; height: 2px; background: var(--ink); opacity: 0.2; transition: opacity 0.2s ease, background 0.2s ease; }
+    .lightbox-barras i.is-on { background: var(--terra); opacity: 1; }
+    /* Las barritas ya dicen en qué foto va: el "1 / 3" queda solo para lectores de pantalla */
+    .lightbox-caption-top { position: relative; }
+    .lightbox-caption-top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .lightbox-close { right: 32px; }
     .lightbox-desc { max-width: none; }
   }
@@ -716,8 +739,6 @@
   @media (max-width: 760px) {
     .lightbox { padding: 56px 20px 28px; }
     .lightbox-close { top: 8px; right: 20px; }
-    .lightbox-zoom,
-    .lightbox-arrow { width: 40px; height: 40px; }
     .lightbox-caption h3 { font-size: 30px; }
     .lightbox-whatsapp { width: 100%; justify-content: center; margin-top: 22px; }
   }
@@ -839,17 +860,21 @@
       <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar">Cerrar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
       </button>
-      <div class="lightbox-media">
-        <img id="lightboxImage" src="" alt="">
+      <div class="lightbox-foto" id="lightboxFoto">
+        <div class="lightbox-media">
+          <img id="lightboxImage" src="" alt="">
+          <img class="lightbox-vecina" id="lightboxVecina" alt="" aria-hidden="true">
+          <button class="lightbox-zoom" id="lightboxZoom" type="button" aria-label="Acercar foto">
+            <svg class="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+            <svg class="zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/></svg>
+          </button>
+        </div>
         <button type="button" class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
+        <div class="lightbox-barras" id="lightboxBarras" aria-hidden="true"></div>
         <button type="button" class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Foto siguiente">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <button class="lightbox-zoom" id="lightboxZoom" type="button" aria-label="Acercar foto">
-          <svg class="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
-          <svg class="zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/></svg>
         </button>
       </div>
       <div class="lightbox-caption">
@@ -1035,10 +1060,11 @@
       lightboxImage.alt = product.name;
       lightboxTitle.textContent = product.name;
       lightboxCounter.textContent = (currentImageIndex + 1) + " / " + product.images.length;
-      // Con una sola foto no hay a dónde avanzar: se ocultan las flechas
-      var unaFoto = product.images.length < 2;
-      document.getElementById("lightboxPrev").style.display = unaFoto ? "none" : "";
-      document.getElementById("lightboxNext").style.display = unaFoto ? "none" : "";
+      // Con una sola foto no hay a dónde avanzar: se ocultan flechas y barritas
+      document.getElementById("lightboxFoto").classList.toggle("una-foto", product.images.length < 2);
+      document.getElementById("lightboxBarras").innerHTML = product.images.map(function (_, i) {
+        return i === currentImageIndex ? '<i class="is-on"></i>' : "<i></i>";
+      }).join("");
       lightboxDesc.textContent = product.desc;
       lightboxCode.textContent = "Artículo " + code;
 
@@ -1062,6 +1088,7 @@
 
     function closeLightbox() {
       lightbox.classList.remove("is-open");
+      soltarFoto();
       document.body.style.overflow = "";
       resetZoom();
     }
@@ -1111,11 +1138,75 @@
     }
 
     lightboxImage.addEventListener("pointerdown", function (e) {
-      if (e.pointerType !== "mouse") drag = { x: e.clientX, y: e.clientY, moved: false };
+      drag = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: Date.now(), moved: false };
+      // Dos dedos (pellizco) o una foto que todavía se está pasando: no se desliza
+      if (drag && (!e.isPrimary || pasando)) drag.moved = drag.ignorar = true;
     });
 
+    // ---------- Pasar la foto deslizando con el dedo ----------
+    // La foto sigue al dedo y la vecina entra por el lado. Al soltar, si se movió lo
+    // suficiente (o fue un gesto rápido) se pasa; si no, vuelve a su sitio.
+    var vecina = document.getElementById("lightboxVecina");
+    var pasando = null; // temporizador mientras termina el movimiento
+    var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function moverFotos(dx, lado, transicion) {
+      lightboxImage.style.transition = vecina.style.transition = transicion ? "transform 0.25s ease-out" : "none";
+      lightboxImage.style.transform = "translateX(" + dx + "px)";
+      vecina.style.transform = "translateX(calc(" + dx + "px + " + (lado * 100) + "%))";
+    }
+
+    // Deja la foto quieta en su sitio y esconde la vecina
+    function soltarFoto() {
+      clearTimeout(pasando);
+      pasando = null;
+      vecina.style.visibility = "";
+      lightboxImage.style.transition = "none";
+      applyZoom();
+      void lightboxImage.offsetWidth;
+      lightboxImage.style.transition = "";
+    }
+
+    function deslizar(e) {
+      var fotos = products[currentProductIndex].images;
+      if (!drag || drag.ignorar || fotos.length < 2) return;
+      var dx = e.clientX - drag.x0;
+      if (!drag.moved && Math.abs(dx) < 6) return;
+      drag.moved = true;
+      var lado = dx < 0 ? 1 : -1;
+      if (drag.lado !== lado) {
+        drag.lado = lado;
+        vecina.src = imgPath(products[currentProductIndex], fotos[(currentImageIndex + lado + fotos.length) % fotos.length]);
+        vecina.style.visibility = "visible";
+      }
+      moverFotos(dx, lado, false);
+    }
+
+    function terminarDeslizar(e) {
+      if (zoom.on || pasando || !drag || drag.ignorar || !drag.lado) return;
+      var ancho = lightboxMedia.clientWidth;
+      var dx = e.clientX - drag.x0;
+      var lado = drag.lado;
+      var rapido = Date.now() - drag.t0 < 300 && Math.abs(dx) > 30;
+      var pasa = e.type === "pointerup" && (rapido || Math.abs(dx) > ancho * 0.25);
+      moverFotos(pasa ? -lado * ancho : 0, lado, !sinMovimiento);
+      pasando = setTimeout(function () {
+        if (!pasa) { soltarFoto(); return; }
+        if (lado > 0) showNextImage(); else showPrevImage();
+        // La vecina tapa el cambio hasta que la foto nueva esté lista, para que no parpadee
+        vecina.style.transition = "none";
+        vecina.style.transform = "none";
+        var esta = pasando;
+        var listo = function () { if (pasando === esta) soltarFoto(); };
+        if (lightboxImage.decode) lightboxImage.decode().then(listo, listo); else listo();
+      }, sinMovimiento ? 0 : 260);
+    }
+
+    lightboxImage.addEventListener("pointerup", terminarDeslizar);
+    lightboxImage.addEventListener("pointercancel", terminarDeslizar);
+
     lightboxImage.addEventListener("pointermove", function (e) {
-      if (!zoom.on) return;
+      if (!zoom.on) { if (e.pointerType !== "mouse" && !pasando) deslizar(e); return; }
       if (e.pointerType === "mouse") {
         // con el mouse, la foto sigue al cursor
         var p = pointerPct(e);
